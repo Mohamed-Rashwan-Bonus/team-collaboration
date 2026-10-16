@@ -57,7 +57,7 @@ git checkout -b feature/اسم-الميزة
 | الاسم | GitHub | الدور |
 |------|--------|-------|
 | Mohamed Rashwan | @Mohamed-Rashwan-Bonus | Owner / Maintainer |
-| — | ابعت اليوزرنيم | Member |
+| Omar Gomaa | @omargomaa78 | Member - Write access (invited) |
 
 > ابعت اليوزرنيمات بتاعة التيم عشان نضيفهم كـ Collaborators.
 
