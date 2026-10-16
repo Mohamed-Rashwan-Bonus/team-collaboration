@@ -57,7 +57,8 @@ git checkout -b feature/اسم-الميزة
 | الاسم | GitHub | الدور |
 |------|--------|-------|
 | Mohamed Rashwan | @Mohamed-Rashwan-Bonus | Owner / Maintainer |
-| Omar Gomaa | @omargomaa78 | Member - Write access (invited) |
+| Omar Gomaa | @omargomaa78 | Member - Write access |
+| Mohamed Abdallah | @mohamedabdallahalsayed-code | Member - Write access (invited) |
 
 > ابعت اليوزرنيمات بتاعة التيم عشان نضيفهم كـ Collaborators.
 
