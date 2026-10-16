@@ -77,6 +77,7 @@ team-collaboration/
 | Mohamed Rashwan | @Mohamed-Rashwan-Bonus | Owner / Maintainer |
 | Omar Gomaa | @omargomaa78 | Member |
 | Mohamed Abdallah | @mohamedabdallahalsayed-code | Member |
+| Ali Khaled | @alikhaled007 | Member |
 
 ## Contributing
 
