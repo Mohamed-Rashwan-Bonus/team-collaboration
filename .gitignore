@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Env / secrets - مهم جدا للتيم
+.env
+.env.*
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Logs & temp
+*.log
+logs/
+tmp/
+temp/
+output/
+*.tmp
+
+# Archives (مش بنرفع ملفات مضغوطة كبيرة)
+*.zip
+*.rar
+*.7z
+
+# Project specific - شيل اللي مش محتاجه
+campus-3d/
+Godot/
