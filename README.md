@@ -1,92 +1,97 @@
-# team-collaboration 🤝
+# team-collaboration
 
-مكان شغل التيم — كلنا هنشتغل هنا مع بعض.
+Team workspace for collaborative development.
 
-Repo: https://github.com/Mohamed-Rashwan-Bonus/team-collaboration (Private)
+**Repository:** https://github.com/Mohamed-Rashwan-Bonus/team-collaboration (Private)
 
-## 🚀 البداية السريعة لأي عضو جديد
+## Overview
+
+This repository is the single source of truth for our team project. All features, fixes, and documentation go through pull requests against `develop`.
+
+## Quickstart
 
 ```bash
-# 1. انسخ الريبو
+# Clone the repository
 git clone https://github.com/Mohamed-Rashwan-Bonus/team-collaboration.git
 cd team-collaboration
 
-# 2. اتأكد انك على آخر main
-git checkout main
-git pull origin main
+# Sync develop
+git checkout develop
+git pull origin develop
 
-# 3. اعمل برانش جديد لشغلك
-git checkout -b feature/اسم-الميزة
-# مثال: git checkout -b feature/login-page
+# Start a new feature
+git checkout -b feature/my-feature
 ```
 
-## 🌿 نظام البرانشات
+## Branches
 
-| Branch | الاستخدام |
-|--------|-----------|
-| `main` | الكود الشغال المستقر — ممنوع تدفع عليه مباشر |
-| `develop` | تجميع الشغل قبل ما يطلع `main` |
-| `feature/*` | أي ميزة جديدة: `feature/cart` |
-| `fix/*` | إصلاح بج: `fix/navbar-bug` |
+| Branch | Purpose |
+|--------|---------|
+| `main` | Stable, releasable code. No direct pushes. |
+| `develop` | Integration branch. All PRs target this. |
+| `feature/*` | New features, e.g. `feature/search` |
+| `fix/*` | Bug fixes, e.g. `fix/cart-total` |
+| `docs/*` / `chore/*` | Docs and maintenance |
 
-## 🔄 دورة الشغل (مهم تمشي عليها)
+## Workflow
 
-1. اعمل `pull` من `develop` قبل ما تبدأ:
+1. Sync before you start:
    ```bash
    git checkout develop
    git pull origin develop
    git checkout -b feature/my-task
    ```
-2. اشتغل واعمل commit واضح:
+2. Commit with Conventional Commits:
    ```bash
    git add .
-   git commit -m "feat: add login form"
+   git commit -m "feat: add user profile page"
    ```
-   صيغة الكوميت: `feat:` / `fix:` / `docs:` / `style:` / `refactor:`
-3. ارفع البرانش بتاعك:
+   Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+3. Push and open a PR:
    ```bash
    git push -u origin feature/my-task
+   gh pr create --base develop --title "feat: ..." --body "Description"
    ```
-4. افتح **Pull Request** على `develop` واستنى مراجعة واحد من التيم.
-5. بعد الـ Approve اعمل Merge وامسح البرانش.
+4. Get at least one approval, then merge. Delete the branch after merge.
 
-⚠️ ممنوع `push` مباشر على `main` — لازم PR ومراجعة.
+Do not push directly to `main` or `develop`.
 
-## 👥 التيم
-
-| الاسم | GitHub | الدور |
-|------|--------|-------|
-| Mohamed Rashwan | @Mohamed-Rashwan-Bonus | Owner / Maintainer |
-| Omar Gomaa | @omargomaa78 | Member - Write access |
-| Mohamed Abdallah | @mohamedabdallahalsayed-code | Member - Write access (invited) |
-
-> ابعت اليوزرنيمات بتاعة التيم عشان نضيفهم كـ Collaborators.
-
-## 📁 هيكل المشروع
+## Project Structure
 
 ```
 team-collaboration/
+├── src/        # Application source code
+├── tests/      # Tests
+├── docs/       # Documentation
+├── .github/    # PR and issue templates
 ├── README.md
 ├── CONTRIBUTING.md
 ├── LICENSE
-├── .gitignore
-├── .github/
-│   └── pull_request_template.md
-├── docs/          <- أي توثيق
-└── src/           <- الكود (هنظبطه حسب المشروع)
+└── .gitignore
 ```
 
-## 🛠️ أوامر مفيدة
+## Team
+
+| Name | GitHub | Role |
+|------|--------|------|
+| Mohamed Rashwan | @Mohamed-Rashwan-Bonus | Owner / Maintainer |
+| Omar Gomaa | @omargomaa78 | Member |
+| Mohamed Abdallah | @mohamedabdallahalsayed-code | Member |
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for branch naming, commit conventions, code review, and conflict resolution.
+
+## Useful Commands
 
 ```bash
 git status
 git pull origin develop
 git log --oneline -10
-gh pr create --base develop --title "feat: ..." --body "شرح التغيير"
 gh pr list
+gh issue list
 ```
 
-## 📞 التواصل
+## License
 
-- أي مشكلة؟ افتح **Issue** ووضح: المشكلة + خطوات التكرار + سكرين شوت.
-- أي سؤال سريع؟ ابعته في جروب التيم مع لينك البرانش أو الـ PR.
+MIT — see [LICENSE](./LICENSE).

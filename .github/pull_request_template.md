@@ -1,19 +1,19 @@
-## عملت إيه؟ (What)
-<!-- اشرح التغيير باختصار -->
+## Summary
+<!-- What does this PR change? -->
 
-## ليه؟ (Why)
-<!-- لينك الـ Issue لو موجود: Closes # -->
+## Motivation
+<!-- Why? Link issues: Closes # -->
 
-## جربته إزاي؟ (How to test)
-- [ ] شغلت الكود محليا
-- [ ] جربت الحالة الأساسية
-- [ ] مفيش warnings/errors جديدة
+## Testing
+- [ ] Ran locally
+- [ ] Covered main case
+- [ ] No new warnings/errors
 
-## سكرين شوت (لو UI)
-<!-- حط صورة قبل/بعد -->
+## Screenshots (if UI)
+<!-- Before / after -->
 
 ## Checklist
-- [ ] البرانش طالع من `develop` ومحدث معاه
-- [ ] الكوميتات واضحة
-- [ ] مفيش ملفات حساسة (`.env`)
-- [ ] حدثت الـ docs لو محتاج
+- [ ] Branch is up to date with `develop`
+- [ ] Commits follow Conventional Commits
+- [ ] No secrets committed (`.env`)
+- [ ] Docs updated if needed

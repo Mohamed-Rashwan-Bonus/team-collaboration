@@ -1,66 +1,69 @@
-# المساهمة في المشروع - CONTRIBUTING
+# Contributing
 
-أهلا بيك في التيم! امشي على الخطوات دي عشان شغلنا يبقى نضيف وبدون conflicts.
+## Getting Started
 
-## 1. قبل ما تبدأ
+1. Ensure you have access to the repository.
+2. Sync the integration branch:
+   ```bash
+   git checkout develop
+   git pull origin develop
+   ```
 
-- اتأكد ان عندك access على الريبو.
-- نزل آخر نسخة:
-  ```bash
-  git checkout develop
-  git pull origin develop
-  ```
+## Branch Naming
 
-## 2. تسمية البرانشات والكوميتات
+- `feature/short-name` — e.g. `feature/search`
+- `fix/bug-name` — e.g. `fix/cart-total`
+- `docs/topic` — e.g. `docs/installation`
+- `chore/task` — e.g. `chore/update-deps`
 
-برانشات:
-- `feature/اسم-مختصر` — مثال: `feature/search`
-- `fix/اسم-البج` — مثال: `fix/cart-total`
-- `docs/اسم` — مثال: `docs/update-readme`
+## Commit Messages
 
-كوميتات (Conventional Commits):
+Follow Conventional Commits:
+
 - `feat: add user profile page`
 - `fix: correct total price calculation`
 - `docs: update installation steps`
 - `style: format navbar`
 - `refactor: simplify auth logic`
+- `test: add cart unit tests`
 - `chore: update dependencies`
 
-## 3. Pull Request
+## Pull Requests
 
-1. ادفع البرانش: `git push -u origin feature/my-task`
-2. افتح PR على `develop` (مش `main`).
-3. املا التمبلت: عملت إيه؟ جربته إزاي؟ فيه سكرين؟
-4. ضيف واحد reviewer على الأقل من التيم.
-5. استنى الـ checks تعدي + Approve قبل الـ Merge.
+1. Push your branch: `git push -u origin feature/my-task`
+2. Open a PR against `develop` (not `main`).
+3. Fill in the PR template: what, why, how tested.
+4. Request at least one reviewer.
+5. Address all comments before merge.
 
-## 4. الـ Code Review
+## Code Review
 
-- راجع الكود باحترام: اسأل بدل ما تأمر.
-- لو فيه ملاحظة صغيرة استخدم `suggestion`.
-- صاحب الـ PR يرد على كل التعليقات قبل الـ Merge.
+- Be specific and constructive.
+- Use suggestions for minor fixes.
+- The author resolves all threads before merging.
 
-## 5. قواعد مهمة
+## Rules
 
-- ❌ ممنوع Push مباشر على `main` أو `develop`.
-- ❌ ممنوع تكوميت ملفات حساسة (`.env`, باسوردات, توكنز).
-- ✅ اسحب `pull` كل يوم قبل ما تبدأ.
-- ✅ لو هتغير كبير، افتح Issue الأول واتفق مع التيم.
-- ✅ امسح البرانش بعد الـ Merge.
+- No direct pushes to `main` or `develop`.
+- Never commit secrets (`.env`, keys, tokens).
+- Pull `develop` daily before starting work.
+- Open an issue first for large or breaking changes.
+- Delete the branch after merge.
 
-## 6. حل الـ Conflicts
+## Resolving Conflicts
 
 ```bash
 git checkout feature/my-task
 git fetch origin
 git rebase origin/develop
-# حل التعارضات، ثم:
+# resolve conflicts, then:
 git add .
 git rebase --continue
 git push --force-with-lease
 ```
 
-لو الـ rebase صعب عليك، استخدم merge عادي:
+Fallback:
+
 ```bash
 git merge origin/develop
 ```
