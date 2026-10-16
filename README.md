@@ -79,6 +79,7 @@ team-collaboration/
 | Mohamed Abdallah | @mohamedabdallahalsayed-code | Member |
 | Ali Khaled | @alikhaled007 | Member |
 | Rahma Kamal | @rahmamkamal14 | Member |
+| Haneen Aiman | @haneenaiman9-alt | Member |
 
 ## Contributing
 
