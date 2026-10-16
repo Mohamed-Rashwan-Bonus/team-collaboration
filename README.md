@@ -78,6 +78,7 @@ team-collaboration/
 | Omar Gomaa | @omargomaa78 | Member |
 | Mohamed Abdallah | @mohamedabdallahalsayed-code | Member |
 | Ali Khaled | @alikhaled007 | Member |
+| Rahma Kamal | @rahmamkamal14 | Member |
 
 ## Contributing
 
