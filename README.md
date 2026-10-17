@@ -81,6 +81,7 @@ team-collaboration/
 | Rahma Kamal | @rahmamkamal14 | Member |
 | Haneen Aiman | @haneenaiman9-alt | Member |
 | Ritaj Mohamed | @retaajm1-svg | Member |
+| Jana Eliela | @janaeliela18 | Member |
 
 ## Contributing
 
