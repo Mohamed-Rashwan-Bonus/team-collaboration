@@ -1,102 +1,80 @@
-# team-collaboration
+<div dir="rtl">
 
-Team workspace for collaborative development.
+# 🛰️ OrbitHub
 
-**Repository:** https://github.com/Mohamed-Rashwan-Bonus/team-collaboration (Private)
+**Clean Repos. Clear Minds.**
 
-## Overview
+منصة ذكية لتنظيف ريبوهات GitHub وتحسين هوية المطور.
 
-This repository is the single source of truth for our team project. All features, fixes, and documentation go through pull requests against `develop`.
+---
 
-## Quickstart
+## 💡 فكرة المشروع
 
-```bash
-# Clone the repository
-git clone https://github.com/Mohamed-Rashwan-Bonus/team-collaboration.git
-cd team-collaboration
+**❌ المشكلة:** كثرة الملفات وعشوائيتها، والأخطاء العديدة التي يقع فيها المطور — ملفات ثقيلة، ومفاتيح API مكشوفة، وبروفايل ناقص، وغياب README أو ملف `.gitignore` في الريبو.
 
-# Sync develop
-git checkout develop
-git pull origin develop
+**✅ الحل:** موقع يحلّل ريبو GitHub في 10 ثوانٍ، وينظّفه في فرع منفصل، ويحسّن البروفايل، ويحدد هوية المطور. وينقسم المشروع إلى أربعة أجزاء:
 
-# Start a new feature
-git checkout -b feature/my-feature
-```
+| الجزء | الوظيفة |
+|-------|---------|
+| 🔍 **Repo X-Ray** | يفحص الملفات ويعطي نصائح لتحسينها |
+| 🌿 **Branch** | ينسخ الـ `main` ويطوّره في فرع منفصل، ثم يعيده للـ `main` بعد التأكيد |
+| 👤 **Profile** | يجعل شكل البروفايل أجمل بشكل عام |
+| 🎯 **Identity** | يوضّح تخصصك حسب لغات مشاريعك |
 
-## Branches
+---
 
-| Branch | Purpose |
-|--------|---------|
-| `main` | Stable, releasable code. No direct pushes. |
-| `develop` | Integration branch. All PRs target this. |
-| `feature/*` | New features, e.g. `feature/search` |
-| `fix/*` | Bug fixes, e.g. `fix/cart-total` |
-| `docs/*` / `chore/*` | Docs and maintenance |
+## ✨ مميزات OrbitHub
 
-## Workflow
+| # | الميزة | الوصف |
+|---|--------|-------|
+| 1 | 📁 إدارة الملفات | رفع الملفات بشكل منظم وبطريقة أسهل |
+| 2 | 👤 البروفايل والهوية | تحسين شكل البروفايل وإعطاء هوية للمطور |
+| 3 | 📝 ملف README | تعديل ملف README وتحسينه |
+| 4 | ⚙️ السكريبتات | تطوير سكريبتات المشروع الخاص بك |
 
-1. Sync before you start:
-   ```bash
-   git checkout develop
-   git pull origin develop
-   git checkout -b feature/my-task
-   ```
-2. Commit with Conventional Commits:
-   ```bash
-   git add .
-   git commit -m "feat: add user profile page"
-   ```
-   Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
-3. Push and open a PR:
-   ```bash
-   git push -u origin feature/my-task
-   gh pr create --base develop --title "feat: ..." --body "Description"
-   ```
-4. Get at least one approval, then merge. Delete the branch after merge.
+### 🧠 الهوية حسب اللغات
 
-Do not push directly to `main` or `develop`.
+يقرأ الموقع لغات مشاريعك ويقترح عليك ما يناسب تخصصك.
+مثال: إذا كانت مشاريعك مكتوبة بـ `HTML / CSS / JavaScript` يحدد أنك **Frontend Developer**، ويقترح عليك مشاريع وخطوات تقوّي هذا المسار.
 
-## Project Structure
+---
 
-```
-team-collaboration/
-├── src/        # Application source code
-├── tests/      # Tests
-├── docs/       # Documentation
-├── .github/    # PR and issue templates
-├── README.md
-├── CONTRIBUTING.md
-├── LICENSE
-└── .gitignore
-```
+## 👥 فريق العمل
 
-## Team
+| الاسم | Section | الرقم الجامعي |
+|-------|---------|----------------|
+| علي خالد محمد — [@alikhaled007](https://github.com/alikhaled007) | Sec 4 | 25411148 |
+| رحمة محمد كمال — [@rahmamkamal14](https://github.com/rahmamkamal14) | Sec 3 | 25411088 |
+| جنا عاطف محمد — [@janaeliela18](https://github.com/janaeliela18) | Sec 2 | 25411069 |
+| عمر محمد جمعه — [@omargomaa78](https://github.com/omargomaa78) | Sec 4 | 25411161 |
+| محمد عبدالله السيد — [@mohamedabdallahalsayed-code](https://github.com/mohamedabdallahalsayed-code) | Sec 6 | 25411221 |
+| حنين أيمن السنباطي — [@haneenaiman9-alt](https://github.com/haneenaiman9-alt) | Sec 2 | 25411081 |
+| رتاج محمد سمير — [@retaajm1-svg](https://github.com/retaajm1-svg) | Sec 3 | 25411087 |
+| محمد كمال رشوان (قائد الفريق) — [@Mohamed-Rashwan-Bonus](https://github.com/Mohamed-Rashwan-Bonus) | Sec 6 | 25411228 |
 
-| Name | GitHub | Role |
-|------|--------|------|
-| Mohamed Rashwan | @Mohamed-Rashwan-Bonus | Owner / Maintainer |
-| Omar Gomaa | @omargomaa78 | Member |
-| Mohamed Abdallah | @mohamedabdallahalsayed-code | Member |
-| Ali Khaled | @alikhaled007 | Member |
-| Rahma Kamal | @rahmamkamal14 | Member |
-| Haneen Aiman | @haneenaiman9-alt | Member |
-| Ritaj Mohamed | @retaajm1-svg | Member |
-| Jana Eliela | @janaeliela18 | Member |
+**جامعة شرق بورسعيد الأهلية · كلية علوم الحاسب وتقنية المعلومات · 2026**
 
-## Contributing
+---
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for branch naming, commit conventions, code review, and conflict resolution.
+## 🚀 نظام العمل في الريبو
 
-## Useful Commands
+1. ابدأ دائمًا بسحب آخر تحديثات `develop` ثم أنشئ فرعًا جديدًا باسم واضح مثل `feature/اسم-المهمة`
+2. ارفع شغلك برسالة commit واضحة (بصيغة Conventional Commits)
+3. افتح **Pull Request** على فرع `develop`
+4. بعد موافقة عضو واحد على الأقل يتم الدمج، ثم يُحذف الفرع
+5. 🚫 ممنوع عمل `push` مباشر على فرع `main`
 
-```bash
-git status
-git pull origin develop
-git log --oneline -10
-gh pr list
-gh issue list
-```
+التفاصيل الكاملة (تسمية الفروع، صيغة الـ commits، المراجعة، حل التعارضات) في **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
-## License
+## 📂 هيكل الريبو
 
-MIT — see [LICENSE](./LICENSE).
+- `src/` — كود المشروع
+- `tests/` — الاختبارات
+- `docs/` — التوثيق
+- `.github/` — قوالب الـ Pull Requests والـ Issues
+
+## 📄 الرخصة
+
+MIT — راجع [LICENSE](LICENSE).
+
+</div>
