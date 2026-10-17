@@ -80,6 +80,7 @@ team-collaboration/
 | Ali Khaled | @alikhaled007 | Member |
 | Rahma Kamal | @rahmamkamal14 | Member |
 | Haneen Aiman | @haneenaiman9-alt | Member |
+| Ritaj Mohamed | @retaajm1-svg | Member |
 
 ## Contributing
 
