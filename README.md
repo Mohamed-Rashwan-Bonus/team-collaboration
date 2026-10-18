@@ -41,16 +41,16 @@
 
 ## 👥 فريق العمل
 
-| الاسم | Section | الرقم الجامعي |
-|-------|---------|----------------|
-| علي خالد محمد — [@alikhaled007](https://github.com/alikhaled007) | Sec 4 | 25411148 |
-| رحمة محمد كمال — [@rahmamkamal14](https://github.com/rahmamkamal14) | Sec 3 | 25411088 |
-| جنا عاطف محمد — [@janaeliela18](https://github.com/janaeliela18) | Sec 2 | 25411069 |
-| عمر محمد جمعه — [@omargomaa78](https://github.com/omargomaa78) | Sec 4 | 25411161 |
-| محمد عبدالله السيد — [@mohamedabdallahalsayed-code](https://github.com/mohamedabdallahalsayed-code) | Sec 6 | 25411221 |
-| حنين أيمن السنباطي — [@haneenaiman9-alt](https://github.com/haneenaiman9-alt) | Sec 2 | 25411081 |
-| رتاج محمد سمير — [@retaajm1-svg](https://github.com/retaajm1-svg) | Sec 3 | 25411087 |
-| محمد كمال رشوان (قائد الفريق) — [@Mohamed-Rashwan-Bonus](https://github.com/Mohamed-Rashwan-Bonus) | Sec 6 | 25411228 |
+| الاسم | Section |
+|-------|---------|
+| علي خالد محمد — [@alikhaled007](https://github.com/alikhaled007) | Sec 4 |
+| رحمة محمد كمال — [@rahmamkamal14](https://github.com/rahmamkamal14) | Sec 3 |
+| جنا عاطف محمد — [@janaeliela18](https://github.com/janaeliela18) | Sec 2 |
+| عمر محمد جمعه — [@omargomaa78](https://github.com/omargomaa78) | Sec 4 |
+| محمد عبدالله السيد — [@mohamedabdallahalsayed-code](https://github.com/mohamedabdallahalsayed-code) | Sec 6 |
+| حنين أيمن السنباطي — [@haneenaiman9-alt](https://github.com/haneenaiman9-alt) | Sec 2 |
+| رتاج محمد سمير — [@retaajm1-svg](https://github.com/retaajm1-svg) | Sec 3 |
+| محمد كمال رشوان — [@Mohamed-Rashwan-Bonus](https://github.com/Mohamed-Rashwan-Bonus) | Sec 6 |
 
 **جامعة شرق بورسعيد الأهلية · كلية علوم الحاسب وتقنية المعلومات · 2026**
 
