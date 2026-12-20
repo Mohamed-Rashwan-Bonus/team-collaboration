@@ -1,0 +1,39 @@
+{
+  "repo": {
+    "owner": "octocat",
+    "name": "Hello-World",
+    "branch": "master",
+    "truncated": false
+  },
+  "files": [
+    {
+      "path": "README",
+      "size": 13
+    }
+  ],
+  "languages": {},
+  "community": {
+    "readme": true,
+    "license": false
+  },
+  "contents": {},
+  "config": {
+    "rules": [
+      {
+        "id": "no-readme",
+        "weight": 15,
+        "enabled": true
+      },
+      {
+        "id": "big-file",
+        "weight": 8,
+        "enabled": true
+      },
+      {
+        "id": "env-commit",
+        "weight": 30,
+        "enabled": true
+      }
+    ]
+  }
+}

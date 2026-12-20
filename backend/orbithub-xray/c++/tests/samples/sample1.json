@@ -1,0 +1,30 @@
+{
+  "repo": {
+    "owner": "ali",
+    "name": "messy-project",
+    "branch": "main",
+    "truncated": false
+  },
+  "files": [
+    { "path": ".env", "size": 120 },
+    { "path": "src/index.ts", "size": 2300 },
+    { "path": "assets/demo-video.mp4", "size": 3500000 },
+    { "path": "node_modules/lodash/index.js", "size": 5000 },
+    { "path": "node_modules/express/index.js", "size": 7000 },
+    { "path": ".DS_Store", "size": 6148 }
+  ],
+  "languages": { "TypeScript": 12345 },
+  "community": { "readme": false, "license": false },
+  "contents": {
+    ".env": "DB_HOST=localhost\nAWS_KEY=AKIAIOSFODNN7EXAMPLE\n"
+  },
+  "config": {
+    "rules": [
+      { "id": "no-readme", "weight": 15, "enabled": true },
+      { "id": "no-license", "weight": 10, "enabled": true },
+      { "id": "big-file", "weight": 10, "enabled": true },
+      { "id": "junk-files", "weight": 5, "enabled": true },
+      { "id": "env-commit", "weight": 30, "enabled": true }
+    ]
+  }
+}

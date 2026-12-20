@@ -1,0 +1,22 @@
+import { z } from "zod";
+
+const GITHUB_USERNAME_REGEX = /^(?!-)(?!.*--)[A-Za-z0-9-]+(?<!-)$/;
+
+export const usernameSchema = z
+  .string({
+    required_error: "اسم المستخدم مطلوب",
+    invalid_type_error: "اسم المستخدم يجب أن يكون نصاً",
+  })
+  .trim()
+  .min(1, "اسم المستخدم لا يمكن أن يكون فارغاً")
+  .max(39, "اسم المستخدم لا يجب أن يزيد عن 39 حرفاً")
+  .regex(
+    GITHUB_USERNAME_REGEX,
+    "صيغة اسم المستخدم غير صالحة لـ GitHub"
+  );
+
+export type ValidUsername = z.infer<typeof usernameSchema>;
+
+export function validateUsername(rawUsername: unknown): string {
+  return usernameSchema.parse(rawUsername);
+}

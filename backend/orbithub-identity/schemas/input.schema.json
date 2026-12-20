@@ -1,0 +1,21 @@
+{
+  "username": "octocat",
+  "profile": {
+    "hasAvatar": true,
+    "bio": "Software Engineer",
+    "pinnedReposCount": 3,
+    "hasTopics": true
+  },
+  "repositories": [
+    {
+      "name": "ai-project",
+      "isFork": false,
+      "pushedAt": "2026-08-01T10:00:00Z",
+      "languages": {
+        "Python": 45000,
+        "Jupyter Notebook": 12000
+      },
+      "dependencies": ["torch", "pandas", "numpy"]
+    }
+  ]
+}

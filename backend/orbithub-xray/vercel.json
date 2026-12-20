@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/xray.ts": { "includeFiles": "wasm/**" }
+  }
+}

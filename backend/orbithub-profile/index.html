@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>OrbitHub</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px; }
+    input, button { padding: 8px 12px; font-size: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-top: 20px; }
+    .repo { padding: 8px 0; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <h1>OrbitHub</h1>
+  <input id="username" placeholder="اكتب اسم مستخدم GitHub..." value="octocat" />
+  <button onclick="searchUser()">بحث</button>
+  <div id="result"></div>
+
+  <script>
+    async function searchUser() {
+      const username = document.getElementById("username").value.trim();
+      const box = document.getElementById("result");
+      if (!username) return;
+      box.innerHTML = "جاري التحميل...";
+
+      const res = await fetch(`/api/github/${encodeURIComponent(username)}`);
+      const data = await res.json();
+
+      if (!res.ok) {
+        box.innerHTML = `<p style="color:red">${data.error}</p>`;
+        return;
+      }
+
+      const reposHtml = data.repos
+        .slice(0, 10)
+        .map(r => `<div class="repo"><strong>${r.name}</strong> — ⭐ ${r.stargazers_count}</div>`)
+        .join("");
+
+      box.innerHTML = `
+        <div class="card">
+          <h2>${data.user.name || data.user.login} (@${data.user.login})</h2>
+          <p>المتابعين: ${data.user.followers} | المستودعات العامة: ${data.user.public_repos}</p>
+          <h3>أحدث المستودعات:</h3>
+          ${reposHtml || "لا توجد مستودعات"}
+        </div>
+      `;
+    }
+    searchUser();
+  </script>
+</body>
+</html>

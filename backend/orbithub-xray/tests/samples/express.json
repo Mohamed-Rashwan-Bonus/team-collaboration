@@ -1,0 +1,910 @@
+{
+  "repo": {
+    "owner": "expressjs",
+    "name": "express",
+    "branch": "master",
+    "truncated": false
+  },
+  "files": [
+    {
+      "path": ".editorconfig",
+      "size": 180
+    },
+    {
+      "path": ".eslintignore",
+      "size": 22
+    },
+    {
+      "path": ".eslintrc.yml",
+      "size": 415
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "size": 442
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "size": 3230
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "size": 2654
+    },
+    {
+      "path": ".github/workflows/legacy.yml",
+      "size": 2748
+    },
+    {
+      "path": ".github/workflows/npm-publish.yml",
+      "size": 2826
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "size": 2981
+    },
+    {
+      "path": ".gitignore",
+      "size": 257
+    },
+    {
+      "path": ".npmrc",
+      "size": 72
+    },
+    {
+      "path": "History.md",
+      "size": 121595
+    },
+    {
+      "path": "LICENSE",
+      "size": 1249
+    },
+    {
+      "path": "Readme.md",
+      "size": 10375
+    },
+    {
+      "path": "examples/README.md",
+      "size": 1592
+    },
+    {
+      "path": "examples/auth/index.js",
+      "size": 3570
+    },
+    {
+      "path": "examples/auth/views/foot.ejs",
+      "size": 18
+    },
+    {
+      "path": "examples/auth/views/head.ejs",
+      "size": 394
+    },
+    {
+      "path": "examples/auth/views/login.ejs",
+      "size": 533
+    },
+    {
+      "path": "examples/content-negotiation/db.js",
+      "size": 146
+    },
+    {
+      "path": "examples/content-negotiation/index.js",
+      "size": 1003
+    },
+    {
+      "path": "examples/content-negotiation/users.js",
+      "size": 382
+    },
+    {
+      "path": "examples/cookie-sessions/index.js",
+      "size": 551
+    },
+    {
+      "path": "examples/cookies/index.js",
+      "size": 1311
+    },
+    {
+      "path": "examples/downloads/files/CCTV大赛上海分赛区.txt",
+      "size": 38
+    },
+    {
+      "path": "examples/downloads/files/amazing.txt",
+      "size": 24
+    },
+    {
+      "path": "examples/downloads/files/notes/groceries.txt",
+      "size": 22
+    },
+    {
+      "path": "examples/downloads/index.js",
+      "size": 1193
+    },
+    {
+      "path": "examples/ejs/index.js",
+      "size": 1331
+    },
+    {
+      "path": "examples/ejs/public/stylesheets/style.css",
+      "size": 98
+    },
+    {
+      "path": "examples/ejs/views/footer.html",
+      "size": 16
+    },
+    {
+      "path": "examples/ejs/views/header.html",
+      "size": 236
+    },
+    {
+      "path": "examples/ejs/views/users.html",
+      "size": 206
+    },
+    {
+      "path": "examples/error-pages/index.js",
+      "size": 2665
+    },
+    {
+      "path": "examples/error-pages/views/404.ejs",
+      "size": 90
+    },
+    {
+      "path": "examples/error-pages/views/500.ejs",
+      "size": 218
+    },
+    {
+      "path": "examples/error-pages/views/error_header.ejs",
+      "size": 186
+    },
+    {
+      "path": "examples/error-pages/views/footer.ejs",
+      "size": 16
+    },
+    {
+      "path": "examples/error-pages/views/index.ejs",
+      "size": 356
+    },
+    {
+      "path": "examples/error/index.js",
+      "size": 1333
+    },
+    {
+      "path": "examples/hello-world/index.js",
+      "size": 269
+    },
+    {
+      "path": "examples/markdown/index.js",
+      "size": 1025
+    },
+    {
+      "path": "examples/markdown/views/index.md",
+      "size": 58
+    },
+    {
+      "path": "examples/multi-router/controllers/api_v1.js",
+      "size": 272
+    },
+    {
+      "path": "examples/multi-router/controllers/api_v2.js",
+      "size": 272
+    },
+    {
+      "path": "examples/multi-router/index.js",
+      "size": 387
+    },
+    {
+      "path": "examples/mvc/controllers/main/index.js",
+      "size": 79
+    },
+    {
+      "path": "examples/mvc/controllers/pet/index.js",
+      "size": 599
+    },
+    {
+      "path": "examples/mvc/controllers/pet/views/edit.ejs",
+      "size": 448
+    },
+    {
+      "path": "examples/mvc/controllers/pet/views/show.ejs",
+      "size": 334
+    },
+    {
+      "path": "examples/mvc/controllers/user-pet/index.js",
+      "size": 468
+    },
+    {
+      "path": "examples/mvc/controllers/user/index.js",
+      "size": 873
+    },
+    {
+      "path": "examples/mvc/controllers/user/views/edit.hbs",
+      "size": 731
+    },
+    {
+      "path": "examples/mvc/controllers/user/views/list.hbs",
+      "size": 388
+    },
+    {
+      "path": "examples/mvc/controllers/user/views/show.hbs",
+      "size": 601
+    },
+    {
+      "path": "examples/mvc/db.js",
+      "size": 420
+    },
+    {
+      "path": "examples/mvc/index.js",
+      "size": 2320
+    },
+    {
+      "path": "examples/mvc/lib/boot.js",
+      "size": 2263
+    },
+    {
+      "path": "examples/mvc/public/style.css",
+      "size": 206
+    },
+    {
+      "path": "examples/mvc/views/404.ejs",
+      "size": 313
+    },
+    {
+      "path": "examples/mvc/views/5xx.ejs",
+      "size": 336
+    },
+    {
+      "path": "examples/online/index.js",
+      "size": 1024
+    },
+    {
+      "path": "examples/params/index.js",
+      "size": 1353
+    },
+    {
+      "path": "examples/resource/index.js",
+      "size": 2295
+    },
+    {
+      "path": "examples/route-map/index.js",
+      "size": 1419
+    },
+    {
+      "path": "examples/route-middleware/index.js",
+      "size": 2399
+    },
+    {
+      "path": "examples/route-separation/index.js",
+      "size": 1136
+    },
+    {
+      "path": "examples/route-separation/post.js",
+      "size": 292
+    },
+    {
+      "path": "examples/route-separation/public/style.css",
+      "size": 286
+    },
+    {
+      "path": "examples/route-separation/site.js",
+      "size": 115
+    },
+    {
+      "path": "examples/route-separation/user.js",
+      "size": 1006
+    },
+    {
+      "path": "examples/route-separation/views/footer.ejs",
+      "size": 16
+    },
+    {
+      "path": "examples/route-separation/views/header.ejs",
+      "size": 224
+    },
+    {
+      "path": "examples/route-separation/views/index.ejs",
+      "size": 196
+    },
+    {
+      "path": "examples/route-separation/views/posts/index.ejs",
+      "size": 209
+    },
+    {
+      "path": "examples/route-separation/views/users/edit.ejs",
+      "size": 439
+    },
+    {
+      "path": "examples/route-separation/views/users/index.ejs",
+      "size": 288
+    },
+    {
+      "path": "examples/route-separation/views/users/view.ejs",
+      "size": 144
+    },
+    {
+      "path": "examples/search/index.js",
+      "size": 1577
+    },
+    {
+      "path": "examples/search/public/client.js",
+      "size": 390
+    },
+    {
+      "path": "examples/search/public/index.html",
+      "size": 483
+    },
+    {
+      "path": "examples/session/index.js",
+      "size": 844
+    },
+    {
+      "path": "examples/session/redis.js",
+      "size": 957
+    },
+    {
+      "path": "examples/static-files/index.js",
+      "size": 1363
+    },
+    {
+      "path": "examples/static-files/public/css/style.css",
+      "size": 11
+    },
+    {
+      "path": "examples/static-files/public/hello.txt",
+      "size": 3
+    },
+    {
+      "path": "examples/static-files/public/js/app.js",
+      "size": 7
+    },
+    {
+      "path": "examples/vhost/index.js",
+      "size": 1037
+    },
+    {
+      "path": "examples/view-constructor/github-view.js",
+      "size": 1069
+    },
+    {
+      "path": "examples/view-constructor/index.js",
+      "size": 1167
+    },
+    {
+      "path": "examples/view-locals/index.js",
+      "size": 3127
+    },
+    {
+      "path": "examples/view-locals/user.js",
+      "size": 730
+    },
+    {
+      "path": "examples/view-locals/views/index.ejs",
+      "size": 500
+    },
+    {
+      "path": "examples/web-service/index.js",
+      "size": 3044
+    },
+    {
+      "path": "index.js",
+      "size": 224
+    },
+    {
+      "path": "lib/application.js",
+      "size": 13953
+    },
+    {
+      "path": "lib/express.js",
+      "size": 1636
+    },
+    {
+      "path": "lib/request.js",
+      "size": 12283
+    },
+    {
+      "path": "lib/response.js",
+      "size": 25089
+    },
+    {
+      "path": "lib/utils.js",
+      "size": 5293
+    },
+    {
+      "path": "lib/view.js",
+      "size": 3809
+    },
+    {
+      "path": "package.json",
+      "size": 2731
+    },
+    {
+      "path": "test/Route.js",
+      "size": 6480
+    },
+    {
+      "path": "test/Router.js",
+      "size": 17372
+    },
+    {
+      "path": "test/acceptance/auth.js",
+      "size": 3064
+    },
+    {
+      "path": "test/acceptance/content-negotiation.js",
+      "size": 1402
+    },
+    {
+      "path": "test/acceptance/cookie-sessions.js",
+      "size": 942
+    },
+    {
+      "path": "test/acceptance/cookies.js",
+      "size": 1746
+    },
+    {
+      "path": "test/acceptance/downloads.js",
+      "size": 1261
+    },
+    {
+      "path": "test/acceptance/ejs.js",
+      "size": 505
+    },
+    {
+      "path": "test/acceptance/error-pages.js",
+      "size": 2315
+    },
+    {
+      "path": "test/acceptance/error.js",
+      "size": 608
+    },
+    {
+      "path": "test/acceptance/hello-world.js",
+      "size": 488
+    },
+    {
+      "path": "test/acceptance/markdown.js",
+      "size": 476
+    },
+    {
+      "path": "test/acceptance/multi-router.js",
+      "size": 1173
+    },
+    {
+      "path": "test/acceptance/mvc.js",
+      "size": 3292
+    },
+    {
+      "path": "test/acceptance/params.js",
+      "size": 1064
+    },
+    {
+      "path": "test/acceptance/resource.js",
+      "size": 1844
+    },
+    {
+      "path": "test/acceptance/route-map.js",
+      "size": 1048
+    },
+    {
+      "path": "test/acceptance/route-separation.js",
+      "size": 2541
+    },
+    {
+      "path": "test/acceptance/vhost.js",
+      "size": 1190
+    },
+    {
+      "path": "test/acceptance/web-service.js",
+      "size": 3129
+    },
+    {
+      "path": "test/app.all.js",
+      "size": 790
+    },
+    {
+      "path": "test/app.engine.js",
+      "size": 2246
+    },
+    {
+      "path": "test/app.head.js",
+      "size": 1412
+    },
+    {
+      "path": "test/app.js",
+      "size": 2738
+    },
+    {
+      "path": "test/app.listen.js",
+      "size": 2118
+    },
+    {
+      "path": "test/app.locals.js",
+      "size": 806
+    },
+    {
+      "path": "test/app.options.js",
+      "size": 2845
+    },
+    {
+      "path": "test/app.param.js",
+      "size": 7560
+    },
+    {
+      "path": "test/app.render.js",
+      "size": 16932
+    },
+    {
+      "path": "test/app.request.js",
+      "size": 2983
+    },
+    {
+      "path": "test/app.response.js",
+      "size": 2973
+    },
+    {
+      "path": "test/app.route.js",
+      "size": 4762
+    },
+    {
+      "path": "test/app.router.js",
+      "size": 29833
+    },
+    {
+      "path": "test/app.routes.error.js",
+      "size": 1504
+    },
+    {
+      "path": "test/app.use.js",
+      "size": 12605
+    },
+    {
+      "path": "test/config.js",
+      "size": 5823
+    },
+    {
+      "path": "test/exports.js",
+      "size": 2344
+    },
+    {
+      "path": "test/express.json.js",
+      "size": 23675
+    },
+    {
+      "path": "test/express.raw.js",
+      "size": 16296
+    },
+    {
+      "path": "test/express.static.js",
+      "size": 23498
+    },
+    {
+      "path": "test/express.text.js",
+      "size": 17277
+    },
+    {
+      "path": "test/express.urlencoded.js",
+      "size": 26741
+    },
+    {
+      "path": "test/fixtures/% of dogs.txt",
+      "size": 3
+    },
+    {
+      "path": "test/fixtures/.name",
+      "size": 4
+    },
+    {
+      "path": "test/fixtures/blog/index.html",
+      "size": 12
+    },
+    {
+      "path": "test/fixtures/blog/post/index.tmpl",
+      "size": 18
+    },
+    {
+      "path": "test/fixtures/broken.send",
+      "size": 0
+    },
+    {
+      "path": "test/fixtures/default_layout/name.tmpl",
+      "size": 12
+    },
+    {
+      "path": "test/fixtures/default_layout/user.tmpl",
+      "size": 17
+    },
+    {
+      "path": "test/fixtures/email.tmpl",
+      "size": 23
+    },
+    {
+      "path": "test/fixtures/empty.txt",
+      "size": 0
+    },
+    {
+      "path": "test/fixtures/local_layout/user.tmpl",
+      "size": 23
+    },
+    {
+      "path": "test/fixtures/name.tmpl",
+      "size": 12
+    },
+    {
+      "path": "test/fixtures/name.txt",
+      "size": 4
+    },
+    {
+      "path": "test/fixtures/nums.txt",
+      "size": 9
+    },
+    {
+      "path": "test/fixtures/pets/names.txt",
+      "size": 9
+    },
+    {
+      "path": "test/fixtures/snow ☃/.gitkeep",
+      "size": 0
+    },
+    {
+      "path": "test/fixtures/todo.html",
+      "size": 18
+    },
+    {
+      "path": "test/fixtures/todo.txt",
+      "size": 11
+    },
+    {
+      "path": "test/fixtures/user.ejs",
+      "size": 23
+    },
+    {
+      "path": "test/fixtures/user.html",
+      "size": 20
+    },
+    {
+      "path": "test/fixtures/user.tmpl",
+      "size": 17
+    },
+    {
+      "path": "test/fixtures/users/index.html",
+      "size": 23
+    },
+    {
+      "path": "test/fixtures/users/tobi.txt",
+      "size": 6
+    },
+    {
+      "path": "test/middleware.basic.js",
+      "size": 1051
+    },
+    {
+      "path": "test/regression.js",
+      "size": 377
+    },
+    {
+      "path": "test/req.accepts.js",
+      "size": 2964
+    },
+    {
+      "path": "test/req.acceptsCharsets.js",
+      "size": 1609
+    },
+    {
+      "path": "test/req.acceptsEncodings.js",
+      "size": 953
+    },
+    {
+      "path": "test/req.acceptsLanguages.js",
+      "size": 1425
+    },
+    {
+      "path": "test/req.baseUrl.js",
+      "size": 2120
+    },
+    {
+      "path": "test/req.fresh.js",
+      "size": 2695
+    },
+    {
+      "path": "test/req.get.js",
+      "size": 1415
+    },
+    {
+      "path": "test/req.host.js",
+      "size": 3536
+    },
+    {
+      "path": "test/req.hostname.js",
+      "size": 4420
+    },
+    {
+      "path": "test/req.ip.js",
+      "size": 2979
+    },
+    {
+      "path": "test/req.ips.js",
+      "size": 1743
+    },
+    {
+      "path": "test/req.is.js",
+      "size": 7020
+    },
+    {
+      "path": "test/req.path.js",
+      "size": 412
+    },
+    {
+      "path": "test/req.protocol.js",
+      "size": 2579
+    },
+    {
+      "path": "test/req.query.js",
+      "size": 2703
+    },
+    {
+      "path": "test/req.range.js",
+      "size": 2351
+    },
+    {
+      "path": "test/req.route.js",
+      "size": 662
+    },
+    {
+      "path": "test/req.secure.js",
+      "size": 2457
+    },
+    {
+      "path": "test/req.signedCookies.js",
+      "size": 851
+    },
+    {
+      "path": "test/req.stale.js",
+      "size": 1102
+    },
+    {
+      "path": "test/req.subdomains.js",
+      "size": 4328
+    },
+    {
+      "path": "test/req.xhr.js",
+      "size": 1030
+    },
+    {
+      "path": "test/res.append.js",
+      "size": 3373
+    },
+    {
+      "path": "test/res.attachment.js",
+      "size": 3020
+    },
+    {
+      "path": "test/res.clearCookie.js",
+      "size": 1606
+    },
+    {
+      "path": "test/res.cookie.js",
+      "size": 7428
+    },
+    {
+      "path": "test/res.download.js",
+      "size": 13112
+    },
+    {
+      "path": "test/res.format.js",
+      "size": 5901
+    },
+    {
+      "path": "test/res.get.js",
+      "size": 472
+    },
+    {
+      "path": "test/res.json.js",
+      "size": 4812
+    },
+    {
+      "path": "test/res.jsonp.js",
+      "size": 10853
+    },
+    {
+      "path": "test/res.links.js",
+      "size": 1877
+    },
+    {
+      "path": "test/res.locals.js",
+      "size": 733
+    },
+    {
+      "path": "test/res.location.js",
+      "size": 8421
+    },
+    {
+      "path": "test/res.redirect.js",
+      "size": 6121
+    },
+    {
+      "path": "test/res.render.js",
+      "size": 9738
+    },
+    {
+      "path": "test/res.send.js",
+      "size": 15572
+    },
+    {
+      "path": "test/res.sendFile.js",
+      "size": 27108
+    },
+    {
+      "path": "test/res.sendStatus.js",
+      "size": 951
+    },
+    {
+      "path": "test/res.set.js",
+      "size": 2960
+    },
+    {
+      "path": "test/res.status.js",
+      "size": 4807
+    },
+    {
+      "path": "test/res.type.js",
+      "size": 2812
+    },
+    {
+      "path": "test/res.vary.js",
+      "size": 1984
+    },
+    {
+      "path": "test/support/env.js",
+      "size": 84
+    },
+    {
+      "path": "test/support/tmpl.js",
+      "size": 717
+    },
+    {
+      "path": "test/support/utils.js",
+      "size": 2089
+    },
+    {
+      "path": "test/utils.js",
+      "size": 3768
+    },
+    {
+      "path": "test/view.js",
+      "size": 312
+    }
+  ],
+  "languages": {
+    "JavaScript": 515401
+  },
+  "community": {
+    "readme": true,
+    "license": true
+  },
+  "contents": {
+    ".eslintrc.yml": "root: true\nenv:\n  es2022: true\n  node: true\nrules:\n  eol-last: error\n  eqeqeq: [error, allow-null]\n  indent: [error, 2, { MemberExpression: \"off\", SwitchCase: 1 }]\n  no-trailing-spaces: error\n  no-unused-vars: [error, { vars: all, args: none, ignoreRestSiblings: true }]\n  no-restricted-globals:\n    - error\n    - name: Buffer\n      message: Use `import { Buffer } from \"node:buffer\"` instead of the global Buffer.\n",
+    ".github/dependabot.yml": "version: 2\nupdates:\n  - package-ecosystem: github-actions\n    directory: /\n    schedule:\n      interval: monthly\n    groups:\n      github-actions:\n        patterns:\n          - \"*\"\n\n  - package-ecosystem: npm\n    directory: /\n    schedule:\n      interval: monthly\n      time: \"23:00\"\n      timezone: Europe/London\n    open-pull-requests-limit: 10\n    ignore:\n      - dependency-name: \"*\"\n        update-types: [\"version-update:semver-major\"]\n",
+    ".github/workflows/ci.yml": "name: ci\n\non:\n  push:\n    branches:\n      - master\n      - develop\n      - '4.x'\n      - '5.x'\n      - '5.0'\n    paths-ignore:\n      - '*.md'\n  pull_request:\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\n# Cancel in progress workflows\n# in the scenario where we already had a run going for that PR/branch/tag but then triggered a new run\nconcurrency:\n  group: \"${{ github.workflow }} ✨ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}\"\n  cancel-in-progress: true\n\njobs:\n  lint:\n    name: Lint\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n      - name: Setup Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version: 'lts/*'\n\n      - name: Install dependencies\n        run: npm install --ignore-scripts --include=dev\n\n      - name: Run lint\n        run: npm run lint\n\n  test:\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n        node-version: [18, 19, 20, 21, 22, 23, 24, 25, 26]\n        # Node.js release schedule: https://nodejs.org/en/about/releases/\n\n    name: Node.js ${{ matrix.node-version }} - ${{matrix.os}}\n\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Setup Node.js ${{ matrix.node-version }}\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version: ${{ matrix.node-version }}\n\n      - name: Configure npm loglevel\n        run: |\n          npm config set loglevel error\n        shell: bash\n\n      - name: Install dependencies\n        run: npm install\n\n      - name: Output Node and NPM versions\n        run: |\n          echo \"Node.js version: $(node -v)\"\n          echo \"NPM version: $(npm -v)\"\n\n      - name: Run tests\n        shell: bash\n        run: npm run test-ci\n\n      - name: Upload code coverage\n        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2\n        with:\n          name: coverage-node-${{ matrix.node-version }}-${{ matrix.os }}\n          path: ./coverage/lcov.info\n          retention-days: 1\n\n  coverage:\n    needs: test\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      checks: write\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Install lcov\n        shell: bash\n        run: sudo apt-get -y install lcov\n\n      - name: Collect coverage reports\n        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2\n        with:\n          path: ./coverage\n          pattern: coverage-node-*\n\n      - name: Merge coverage reports\n        shell: bash\n        run: find ./coverage -name lcov.info -exec printf '-a %q\\n' {} \\; | xargs lcov -o ./lcov.info\n\n      - name: Upload coverage report\n        uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8\n        with:\n          file: ./lcov.info\n",
+    ".github/workflows/codeql.yml": "# For most projects, this workflow file will not need changing; you simply need\n# to commit it to your repository.\n#\n# You may wish to alter this file to override the set of languages analyzed,\n# or to provide custom queries or build logic.\n#\n# ******** NOTE ********\n# We have attempted to detect the languages in your repository. Please check\n# the `language` matrix defined below to confirm you have the correct set of\n# supported CodeQL languages.\n#\nname: \"CodeQL\"\n\non:\n  push:\n    branches: [\"master\"]\n  pull_request:\n    # The branches below must be a subset of the branches above\n    branches: [\"master\"]\n  schedule:\n    - cron: \"0 0 * * 1\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  analyze:\n    name: Analyze\n    runs-on: ubuntu-latest\n    permissions:\n      actions: read\n      contents: read\n      security-events: write\n    strategy:\n      fail-fast: false\n      matrix:\n        language: [javascript, actions]\n\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      # Initializes the CodeQL tools for scanning.\n      - name: Initialize CodeQL\n        uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1\n        with:\n          languages: ${{ matrix.language }}\n          config: |\n            paths-ignore:\n              - test\n          # If you wish to specify custom queries, you can do so here or in a config file.\n          # By default, queries listed here will override any specified in a config file.\n          # Prefix the list here with \"+\" to use these queries and those in the config file.\n\n      # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).\n      # If this step fails, then you should remove it and run the build manually (see below)\n      # - name: Autobuild\n      #   uses: github/codeql-action/autobuild@3ab4101902695724f9365a384f86c1074d94e18c # v3.24.7\n\n      # ℹ️ Command-line programs to run using the OS shell.\n      # 📚 See https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun\n\n      #   If the Autobuild fails above, remove it and uncomment the following three lines.\n      #   modify them (or add more) to build your code if your project, please refer to the EXAMPLE below for guidance.\n\n      # - run: |\n      #   echo \"Run, Build Application using script\"\n      #   ./location_of_script_within_repo/buildscript.sh\n\n      - name: Perform CodeQL Analysis\n        uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1\n",
+    ".github/workflows/legacy.yml": "name: legacy\n\non:\n  push:\n    branches:\n      - master\n      - develop\n      - '4.x'\n      - '5.x'\n      - '5.0'\n    paths-ignore:\n      - '*.md'\n  pull_request:\n    paths-ignore:\n      - '*.md'\n  workflow_dispatch:\n  \npermissions:\n  contents: read\n\n# Cancel in progress workflows\n# in the scenario where we already had a run going for that PR/branch/tag but then triggered a new run\nconcurrency:\n  group: \"${{ github.workflow }} ✨ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}\"\n  cancel-in-progress: true\n\njobs:\n  test:\n    strategy:\n      fail-fast: false\n      matrix:\n        os: [ubuntu-latest, windows-latest]\n        node-version: [16, 17]\n        # Node.js release schedule: https://nodejs.org/en/about/releases/\n\n    name: Node.js ${{ matrix.node-version }} - ${{matrix.os}}\n\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Setup Node.js ${{ matrix.node-version }}\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version: ${{ matrix.node-version }}\n\n      - name: Configure npm loglevel\n        run: |\n          npm config set loglevel error\n        shell: bash\n\n      - name: Install dependencies\n        run: npm install\n\n      - name: Output Node and NPM versions\n        run: |\n          echo \"Node.js version: $(node -v)\"\n          echo \"NPM version: $(npm -v)\"\n\n      - name: Run tests\n        shell: bash\n        run: npm run test-ci\n\n      - name: Upload code coverage\n        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2\n        with:\n          name: coverage-node-${{ matrix.node-version }}-${{ matrix.os }}\n          path: ./coverage/lcov.info\n          retention-days: 1\n\n  coverage:\n    needs: test\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      checks: write\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Install lcov\n        shell: bash\n        run: sudo apt-get -y install lcov\n\n      - name: Collect coverage reports\n        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2\n        with:\n          path: ./coverage\n          pattern: coverage-node-*\n\n      - name: Merge coverage reports\n        shell: bash\n        run: find ./coverage -name lcov.info -exec printf '-a %q\\n' {} \\; | xargs lcov -o ./lcov.info\n\n      - name: Upload coverage report\n        uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8\n        with:\n          file: ./lcov.info\n",
+    ".github/workflows/npm-publish.yml": "name: Publish package to npm\n\non:\n  release:\n    # \"created\" does not fire when a draft release is published, \"published\" does\n    types: [published]\n\nconcurrency:\n  group: \"${{ github.workflow }} ✨ ${{ github.ref }}\"\n  cancel-in-progress: false\n\npermissions:\n  contents: read\n\njobs:\n  publish:\n    name: Publish to npm\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      id-token: write\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: Setup Node.js\n        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0\n        with:\n          node-version: \"lts/*\"\n          registry-url: \"https://registry.npmjs.org\"\n\n      # npm stage publish requires npm >= 11.15.0\n      - name: Upgrade npm\n        run: npm install -g npm@latest\n\n      # Derive the npm dist-tag from the package version rather than from the\n      # release target branch, which is just whatever the \"Target\" dropdown held\n      # when the release was created and has been wrong in the past. Publishing\n      # a maintenance line must never overwrite \"latest\":\n      #   prerelease (e.g. 3.0.0-beta.1)        -> next\n      #   major >= current npm \"latest\" major   -> latest\n      #   major <  current npm \"latest\" major   -> latest-<major>\n      # No data from the release event is used, so nothing untrusted reaches\n      # the script.\n      - name: Resolve npm dist-tag from package version\n        id: dist-tag\n        run: |\n          node <<'EOF'\n          const fs = require('fs')\n          const { execFileSync } = require('child_process')\n\n          const SEMVER = /^(\\d+)\\.(\\d+)\\.(\\d+)(?:-([0-9A-Za-z.-]+))?$/\n          const { name, version } = JSON.parse(fs.readFileSync('package.json', 'utf8'))\n          const parsed = SEMVER.exec(version)\n          if (!parsed) throw new Error(`Invalid version in package.json: ${version}`)\n\n          const latest = execFileSync('npm', ['view', name, 'version'], { encoding: 'utf8' }).trim()\n          const latestParsed = SEMVER.exec(latest)\n          if (!latestParsed) throw new Error(`Unexpected \"latest\" version on npm: ${latest}`)\n\n          const major = Number(parsed[1])\n          const prerelease = parsed[4]\n          const latestMajor = Number(latestParsed[1])\n\n          let tag\n          if (prerelease) tag = 'next'\n          else if (major >= latestMajor) tag = 'latest'\n          else tag = `latest-${major}`\n\n          console.log(`${name}@${version} (npm latest: ${latest}) -> dist-tag \"${tag}\"`)\n          fs.appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\\n`)\n          EOF\n\n      - name: Stage publish to npm\n        env:\n          NPM_DIST_TAG: ${{ steps.dist-tag.outputs.tag }}\n        run: npm stage publish --tag \"$NPM_DIST_TAG\"",
+    ".github/workflows/scorecard.yml": "# This workflow uses actions that are not certified by GitHub. They are provided\n# by a third-party and are governed by separate terms of service, privacy\n# policy, and support documentation.\n\nname: Scorecard supply-chain security\non:\n  # For Branch-Protection check. Only the default branch is supported. See\n  # https://github.com/ossf/scorecard/blob/main/docs/checks.md#branch-protection\n  branch_protection_rule:\n  # To guarantee Maintained check is occasionally updated. See\n  # https://github.com/ossf/scorecard/blob/main/docs/checks.md#maintained\n  schedule:\n    - cron: '16 21 * * 1'\n  push:\n    branches: [ \"master\" ]\n\n# Declare default permissions as read only.\npermissions: read-all\n\njobs:\n  analysis:\n    name: Scorecard analysis\n    runs-on: ubuntu-latest\n    permissions:\n      # Needed to upload the results to code-scanning dashboard.\n      security-events: write\n      # Needed to publish results and get a badge (see publish_results below).\n      id-token: write\n      # Uncomment the permissions below if installing in a private repository.\n      # contents: read\n      # actions: read\n\n    steps:\n      - name: \"Checkout code\"\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1\n        with:\n          persist-credentials: false\n\n      - name: \"Run analysis\"\n        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0\n        with:\n          results_file: results.sarif\n          results_format: sarif\n          # (Optional) \"write\" PAT token. Uncomment the `repo_token` line below if:\n          # - you want to enable the Branch-Protection check on a *public* repository, or\n          # - you are installing Scorecard on a *private* repository\n          # To create the PAT, follow the steps in https://github.com/ossf/scorecard-action#authentication-with-pat.\n          # repo_token: ${{ secrets.SCORECARD_TOKEN }}\n\n          # Public repositories:\n          #   - Publish results to OpenSSF REST API for easy access by consumers\n          #   - Allows the repository to include the Scorecard badge.\n          #   - See https://github.com/ossf/scorecard-action#publishing-results.\n          # For private repositories:\n          #   - `publish_results` will always be set to `false`, regardless\n          #     of the value entered here.\n          publish_results: true\n\n      # Upload the results as artifacts (optional). Commenting out will disable uploads of run results in SARIF\n      # format to the repository Actions tab.\n      - name: \"Upload artifact\"\n        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2\n        with:\n          name: SARIF file\n          path: results.sarif\n          retention-days: 5\n\n      # Upload the results to GitHub's code scanning dashboard.\n      - name: \"Upload to code-scanning\"\n        uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1\n        with:\n          sarif_file: results.sarif\n",
+    "package.json": "{\n  \"name\": \"express\",\n  \"description\": \"Fast, unopinionated, minimalist web framework\",\n  \"version\": \"5.3.0\",\n  \"author\": \"TJ Holowaychuk <tj@vision-media.ca>\",\n  \"contributors\": [\n    \"Aaron Heckmann <aaron.heckmann+github@gmail.com>\",\n    \"Ciaran Jessup <ciaranj@gmail.com>\",\n    \"Douglas Christopher Wilson <doug@somethingdoug.com>\",\n    \"Guillermo Rauch <rauchg@gmail.com>\",\n    \"Jonathan Ong <me@jongleberry.com>\",\n    \"Roman Shtylman <shtylman+expressjs@gmail.com>\",\n    \"Young Jae Sim <hanul@hanul.me>\"\n  ],\n  \"license\": \"MIT\",\n  \"repository\": \"expressjs/express\",\n  \"homepage\": \"https://expressjs.com/\",\n  \"funding\": {\n    \"type\": \"opencollective\",\n    \"url\": \"https://opencollective.com/express\"\n  },\n  \"keywords\": [\n    \"express\",\n    \"framework\",\n    \"sinatra\",\n    \"web\",\n    \"http\",\n    \"rest\",\n    \"restful\",\n    \"router\",\n    \"app\",\n    \"api\"\n  ],\n  \"dependencies\": {\n    \"accepts\": \"^2.0.0\",\n    \"body-parser\": \"^2.4.0\",\n    \"content-disposition\": \"^2.0.1\",\n    \"content-type\": \"^2.0.0\",\n    \"cookie\": \"^0.7.1\",\n    \"cookie-signature\": \"^1.2.1\",\n    \"debug\": \"^4.4.0\",\n    \"depd\": \"^2.0.0\",\n    \"encodeurl\": \"^2.0.0\",\n    \"escape-html\": \"^1.0.3\",\n    \"etag\": \"^1.8.1\",\n    \"finalhandler\": \"^2.1.0\",\n    \"fresh\": \"^2.0.0\",\n    \"http-errors\": \"^2.0.0\",\n    \"merge-descriptors\": \"^2.0.0\",\n    \"mime-types\": \"^3.0.0\",\n    \"on-finished\": \"^2.4.1\",\n    \"once\": \"^1.4.0\",\n    \"parseurl\": \"^1.3.3\",\n    \"proxy-addr\": \"^2.0.8\",\n    \"qs\": \"^6.16.0\",\n    \"range-parser\": \"^1.2.1\",\n    \"router\": \"^2.2.0\",\n    \"send\": \"^1.1.0\",\n    \"serve-static\": \"^2.2.0\",\n    \"statuses\": \"^2.0.1\",\n    \"type-is\": \"^2.1.0\",\n    \"vary\": \"^1.1.2\"\n  },\n  \"devDependencies\": {\n    \"after\": \"0.8.2\",\n    \"connect-redis\": \"^8.0.1\",\n    \"cookie-parser\": \"1.4.7\",\n    \"cookie-session\": \"2.1.1\",\n    \"ejs\": \"^3.1.10\",\n    \"eslint\": \"8.47.0\",\n    \"express-session\": \"^1.18.1\",\n    \"hbs\": \"4.4.0\",\n    \"marked\": \"^15.0.3\",\n    \"method-override\": \"3.0.0\",\n    \"mocha\": \"^11.7.5\",\n    \"morgan\": \"1.12.1\",\n    \"nyc\": \"^17.1.0\",\n    \"pbkdf2-password\": \"1.2.1\",\n    \"supertest\": \"^6.3.0\",\n    \"vhost\": \"~3.0.2\"\n  },\n  \"engines\": {\n    \"node\": \">= 18\"\n  },\n  \"files\": [\n    \"LICENSE\",\n    \"Readme.md\",\n    \"index.js\",\n    \"lib/\"\n  ],\n  \"scripts\": {\n    \"lint\": \"eslint .\",\n    \"lint:fix\": \"eslint . --fix\",\n    \"test\": \"mocha --require test/support/env --reporter spec --check-leaks test/ test/acceptance/\",\n    \"test-ci\": \"nyc --exclude examples --exclude test --exclude benchmarks --reporter=lcovonly --reporter=text npm test\",\n    \"test-cov\": \"nyc --exclude examples --exclude test --exclude benchmarks --reporter=html --reporter=text npm test\",\n    \"test-tap\": \"mocha --require test/support/env --reporter tap --check-leaks test/ test/acceptance/\"\n  }\n}\n"
+  },
+  "config": {
+    "rules": [
+      {
+        "id": "no-readme",
+        "weight": 15,
+        "enabled": true
+      },
+      {
+        "id": "big-file",
+        "weight": 8,
+        "enabled": true
+      },
+      {
+        "id": "env-commit",
+        "weight": 30,
+        "enabled": true
+      }
+    ]
+  }
+}

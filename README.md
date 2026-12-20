@@ -15,8 +15,8 @@ OrbitHub is an independent project built at East Port Said University (EPNU). It
 | Layer | Where it lives | What it does |
 | --- | --- | --- |
 | Static site | This repository (`team-collaboration/`) | HTML, CSS, and JavaScript with no build step. Scans public GitHub data from the browser, renders the report, and previews fixes locally. |
-| Backend modules | Six team repositories in the project workspace, outside this repo | C++17 cores decide and score; TypeScript talks to GitHub, caches data, handles the GitHub App, and records audit rows where implemented. |
-| Local gateway | `../backend/gateway/` | Optional Node server that serves this site and mounts `/api/health`, `/api/xray`, `/api/branch/preview`, `/api/identity`, `/api/profile`, and `/api/secrets`. It is not required for static hosting. |
+| Backend modules | `backend/orbithub-*` in this repository | C++17 cores decide and score; TypeScript talks to GitHub, caches data, handles the GitHub App, and records audit rows where implemented. |
+| Local gateway | `backend/gateway/` | Optional Node server that serves this site and mounts `/api/health`, `/api/xray`, `/api/branch/preview`, `/api/identity`, `/api/profile`, and `/api/secrets`. It is not required for static hosting. |
 
 All six backend repos are mounted behind read-only routes. When the local gateway is running, each scan calls X-Ray, Branch preview, Identity, Profile, and Secret Scanner in parallel. Successful answers add **Branch plan**, **Identity**, **Profile**, and **Secrets** tabs to the report. Without `/api`, the page falls back silently to the browser-only scan.
 
@@ -85,7 +85,7 @@ You can also use any static file server (`npx serve`, VS Code Live Server, etc.)
 
 ### With the local backend gateway
 
-The backend lives in a separate repository: <https://github.com/Mohamed-Rashwan-Bonus/orbithub-backend>. Clone it next to this repository in the same parent folder. At the project root, run `start-orbithub.cmd`, or:
+The backend lives in `backend/` in this repository. Compiled Windows helpers are included, so no C++ toolchain is needed. From the repo root, run `start-orbithub.cmd`, or:
 
 ```powershell
 cd backend\gateway
@@ -171,11 +171,12 @@ When the local gateway is running, `orbithub-xray` returns its own score and fin
 ## Project structure
 
 ```
-team-collaboration/        This repository (static site)
+team-collaboration/        This repository (static site + backend suite)
 ├── index.html             Page structure, sections, dialogs, inline Octicon sprite
 ├── styles.css             Full design system, responsive rules, motion preferences
 ├── app.js                 UI controller: navigation, scan flow, report rendering, dialogs
 ├── github.js              GitHub API client, scoring, findings, fixes, demo data, export
+├── start-orbithub.cmd     Installs missing Node deps and starts the local gateway
 ├── assets/
 │   ├── icons.svg          Octicon sprite source
 │   ├── favicon.svg        Site icon
@@ -184,17 +185,17 @@ team-collaboration/        This repository (static site)
 │   ├── contribution-skyline/  Vendored 21st.dev skyline demo (MIT)
 │   └── liquid-glass/          Vendored liquid-glass engine (MIT)
 ├── docs/                  Documentation and design material
+├── backend/
+│   ├── gateway/           Local static + API gateway (Node)
+│   ├── orbithub-xray/     Team backend modules
+│   ├── orbithub-branch/
+│   ├── orbithub-identity/
+│   ├── orbithub-profile/
+│   ├── orbithub-profile-core/
+│   ├── orbithub-secret-scanner/
+│   └── README.md          Backend layout, native helpers, and guarantees
 ├── README.ar.md           Arabic README
 └── README.md
-
-../backend/                Outside this repository (project workspace)
-├── gateway/               Local static + API gateway (Node)
-├── orbithub-xray/         Backend module repos cloned from the team's GitHub
-├── orbithub-branch/
-├── orbithub-identity/
-├── orbithub-profile/
-├── orbithub-profile-core/
-└── orbithub-secret-scanner/
 ```
 
 The site has no runtime build step. `assets/icons.svg` is the source sprite; the page uses an inline symbol set so icons work without an extra request.
