@@ -85,7 +85,7 @@ You can also use any static file server (`npx serve`, VS Code Live Server, etc.)
 
 ### With the local backend gateway
 
-The gateway lives one level up at `backend/gateway/`. From the project root, run `start-orbithub.cmd`, or:
+The backend lives in a separate repository: <https://github.com/Mohamed-Rashwan-Bonus/orbithub-backend>. Clone it next to this repository in the same parent folder. At the project root, run `start-orbithub.cmd`, or:
 
 ```powershell
 cd backend\gateway

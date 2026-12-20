@@ -33,7 +33,7 @@ OrbitHub مشروع مستقل تم تطويره في جامعة شرق بورس
 
 ## البوابة المحلية (اختيارية)
 
-من جذر المشروع شغّل `start-orbithub.cmd` أو:
+المجلدات الخلفية موجودة في مستودع منفصل: <https://github.com/Mohamed-Rashwan-Bonus/orbithub-backend>. استنسخه بجانب هذا المستودع في نفس المجلد الأب، ومن جذر المشروع شغّل `start-orbithub.cmd` أو:
 
 ```powershell
 cd backend\gateway
