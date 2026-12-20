@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1f1633" />
-  <title>OrbitHub — Turn your GitHub into a clear signal</title>
-  <meta name="description" content="OrbitHub reads the public signals in a GitHub repository, shows what needs attention, and previews a safe next step. Read-only by default." />
-  <meta property="og:title" content="OrbitHub — Turn your GitHub into a clear signal" />
-  <meta property="og:description" content="A read-only repository X-Ray for student developers. Documentation, activity, risk, and identity — in one clear report." />
+  <title>OrbitHub · Read-only checks for public repos</title>
+  <meta name="description" content="A read-only X-Ray for public GitHub repositories: documentation, activity, risk, and identity in one report." />
+  <meta property="og:title" content="OrbitHub · Read-only checks for public repos" />
+  <meta property="og:description" content="A read-only X-Ray for public GitHub repositories: documentation, activity, risk, and identity in one report." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/MonaSans.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/MonaSansMono.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="vendor/liquid-glass/liquid-glass.css" />
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="octicon-sprite" aria-hidden="true">
 <symbol id="i-mark-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 32 32"><g fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="1.2" opacity=".38"/><rect x="13" y="3" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="3" width="6" height="6" rx="1.2" opacity=".38"/><rect x="3" y="13" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="13" width="6" height="6" rx="1.2" opacity=".64"/><rect x="3" y="23" width="6" height="6" rx="1.2" opacity=".38"/><rect x="13" y="23" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="23" width="6" height="6" rx="1.2" opacity=".38"/></g><circle cx="16" cy="16" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="20.4" cy="11.6" r="1.8" fill="currentColor"/></symbol>
 <symbol id="i-repo" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></symbol>
 <symbol id="i-git-branch" viewBox="0 0 16 16"><path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></symbol>
 <symbol id="i-git-commit" viewBox="0 0 16 16"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></symbol>
@@ -40,7 +42,6 @@
 <symbol id="i-person" viewBox="0 0 16 16"><path d="M10.561 8.073a6.005 6.005 0 0 1 3.432 5.142.75.75 0 1 1-1.498.07 4.5 4.5 0 0 0-8.99 0 .75.75 0 0 1-1.498-.07 6.004 6.004 0 0 1 3.431-5.142 3.999 3.999 0 1 1 5.123 0ZM10.5 5a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></symbol>
 <symbol id="i-graph" viewBox="0 0 16 16"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"/></symbol>
 <symbol id="i-pulse" viewBox="0 0 16 16"><path d="M6 2c.306 0 .582.187.696.471L10 10.731l1.304-3.26A.751.751 0 0 1 12 7h3.25a.75.75 0 0 1 0 1.5h-2.742l-1.812 4.528a.751.751 0 0 1-1.392 0L6 4.77 4.696 8.03A.75.75 0 0 1 4 8.5H.75a.75.75 0 0 1 0-1.5h2.742l1.812-4.529A.751.751 0 0 1 6 2Z"/></symbol>
-<symbol id="i-sparkle" viewBox="0 0 16 16"><path d="M7.198.57c.275-.752 1.34-.752 1.615 0l.849 2.317a5.819 5.819 0 0 0 3.462 3.463l2.317.848c.753.275.753 1.34 0 1.615l-2.317.849a5.815 5.815 0 0 0-3.462 3.462l-.849 2.317c-.275.753-1.34.753-1.615 0l-.848-2.317a5.819 5.819 0 0 0-3.463-3.462L.57 8.813c-.752-.275-.752-1.34 0-1.615l2.317-.848A5.823 5.823 0 0 0 6.35 2.887L7.198.57Zm.562 2.833A7.323 7.323 0 0 1 3.403 7.76l-.673.246.673.246a7.324 7.324 0 0 1 4.357 4.356l.246.673.246-.673a7.322 7.322 0 0 1 4.356-4.356l.673-.246-.673-.246a7.324 7.324 0 0 1-4.356-4.357l-.246-.673-.246.673Z"/></symbol>
 <symbol id="i-law" viewBox="0 0 16 16"><path d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.038.022.08.033.124.033h2.234a.75.75 0 0 1 0 1.5h-.427l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.006.005-.01.01-.045.04c-.21.176-.441.327-.686.45C14.556 10.78 13.88 11 13 11a4.498 4.498 0 0 1-2.023-.454 3.544 3.544 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L12.178 4.5h-.162c-.305 0-.604-.079-.868-.231l-1.29-.736a.245.245 0 0 0-.124-.033H8.75V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V3.5h-.984a.245.245 0 0 0-.124.033l-1.289.737c-.265.15-.564.23-.869.23h-.162l2.112 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.016.015-.045.04c-.21.176-.441.327-.686.45C4.556 10.78 3.88 11 3 11a4.498 4.498 0 0 1-2.023-.454 3.544 3.544 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L2.178 4.5H1.75a.75.75 0 0 1 0-1.5h2.234a.249.249 0 0 0 .125-.033l1.288-.737c.265-.15.564-.23.869-.23h.984V.75a.75.75 0 0 1 1.5 0Zm2.945 8.477c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L13 6.327Zm-10 0c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L3 6.327Z"/></symbol>
 <symbol id="i-book" viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></symbol>
 <symbol id="i-gear" viewBox="0 0 16 16"><path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03 7.53.01 7.764 0 8 0Zm-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.189-.173.086-.34.183-.5.29-.417.278-.97.423-1.529.27l-1.103-.303c-.109-.03-.175.016-.195.045-.22.312-.412.644-.573.99-.014.031-.021.11.059.19l.815.806c.411.406.562.957.53 1.456a4.709 4.709 0 0 0 0 .582c.032.499-.119 1.05-.53 1.456l-.815.806c-.081.08-.073.159-.059.19.162.346.353.677.573.989.02.03.085.076.195.046l1.102-.303c.56-.153 1.113-.008 1.53.27.161.107.328.204.501.29.447.222.85.629.997 1.189l.289 1.105c.029.109.101.143.137.146a6.6 6.6 0 0 0 1.142 0c.036-.003.108-.036.137-.146l.289-1.105c.147-.561.549-.967.998-1.189.173-.086.34-.183.5-.29.417-.278.97-.423 1.529-.27l1.103.303c.109.029.175-.016.195-.045.22-.313.411-.644.573-.99.014-.031.021-.11-.059-.19l-.815-.806c-.411-.406-.562-.957-.53-1.456a4.709 4.709 0 0 0 0-.582c-.032-.499.119-1.05.53-1.456l.815-.806c.081-.08.073-.159.059-.19a6.464 6.464 0 0 0-.573-.989c-.02-.03-.085-.076-.195-.046l-1.102.303c-.56.153-1.113.008-1.53-.27a4.44 4.44 0 0 0-.501-.29c-.447-.222-.85-.629-.997-1.189l-.289-1.105c-.029-.11-.101-.143-.137-.146a6.6 6.6 0 0 0-1.142 0ZM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9.5 8a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 9.5 8Z"/></symbol>
@@ -96,7 +97,6 @@
 <symbol id="i-search-24" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2ZM3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0Z"/></symbol>
 <symbol id="i-git-branch-24" viewBox="0 0 24 24"><path d="M15 4.75a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0ZM2.5 19.25a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0Zm0-14.5a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0ZM5.75 6.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 5.75 6.5Zm0 14.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 5.75 21Zm12.5-14.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 18.25 6.5Z"/><path d="M5.75 16.75A.75.75 0 0 1 5 16V8a.75.75 0 0 1 1.5 0v8a.75.75 0 0 1-.75.75Z"/><path d="M17.5 8.75v-1H19v1a3.75 3.75 0 0 1-3.75 3.75h-7a1.75 1.75 0 0 0-1.75 1.75H5A3.25 3.25 0 0 1 8.25 11h7a2.25 2.25 0 0 0 2.25-2.25Z"/></symbol>
 <symbol id="i-shield-check-24" viewBox="0 0 24 24"><path d="M16.53 9.78a.75.75 0 0 0-1.06-1.06L11 13.19l-1.97-1.97a.75.75 0 0 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l5-5Z"/><path d="m12.54.637 8.25 2.675A1.75 1.75 0 0 1 22 4.976V10c0 6.19-3.771 10.704-9.401 12.83a1.704 1.704 0 0 1-1.198 0C5.77 20.705 2 16.19 2 10V4.976c0-.758.489-1.43 1.21-1.664L11.46.637a1.748 1.748 0 0 1 1.08 0Zm-.617 1.426-8.25 2.676a.249.249 0 0 0-.173.237V10c0 5.46 3.28 9.483 8.43 11.426a.199.199 0 0 0 .14 0C17.22 19.483 20.5 15.461 20.5 10V4.976a.25.25 0 0 0-.173-.237l-8.25-2.676a.253.253 0 0 0-.154 0Z"/></symbol>
-<symbol id="i-sparkle-24" viewBox="0 0 24 24"><path d="M11.191.565c.275-.754 1.342-.753 1.618 0l1.918 5.238a5.83 5.83 0 0 0 3.47 3.47l5.237 1.918c.755.275.755 1.342 0 1.618l-5.237 1.918a5.83 5.83 0 0 0-3.47 3.47l-1.918 5.237c-.276.755-1.343.755-1.618 0l-1.918-5.237a5.83 5.83 0 0 0-3.47-3.47L.565 12.809c-.753-.276-.754-1.342 0-1.618l5.238-1.918a5.83 5.83 0 0 0 3.47-3.47L11.191.565Zm-.505 5.756a7.336 7.336 0 0 1-4.365 4.365L2.73 12l3.591 1.315a7.333 7.333 0 0 1 4.365 4.365L12 21.269l1.315-3.589a7.33 7.33 0 0 1 4.365-4.365L21.269 12l-3.589-1.314a7.333 7.333 0 0 1-4.365-4.365L12 2.73l-1.314 3.591Z"/></symbol>
 <symbol id="i-graph-24" viewBox="0 0 24 24"><path d="M2.5 2.75a.75.75 0 0 0-1.5 0v18.5c0 .414.336.75.75.75H20a.75.75 0 0 0 0-1.5H2.5V2.75Z"/><path d="M22.28 7.78a.75.75 0 0 0-1.06-1.06l-5.72 5.72-3.72-3.72a.75.75 0 0 0-1.06 0l-6 6a.75.75 0 1 0 1.06 1.06l5.47-5.47 3.72 3.72a.75.75 0 0 0 1.06 0l6.25-6.25Z"/></symbol>
 <symbol id="i-repo-24" viewBox="0 0 24 24"><path d="M3 2.75A2.75 2.75 0 0 1 5.75 0h14.5a.75.75 0 0 1 .75.75v20.5a.75.75 0 0 1-.75.75h-6a.75.75 0 0 1 0-1.5h5.25v-4H6A1.5 1.5 0 0 0 4.5 18v.75c0 .716.43 1.334 1.05 1.605a.75.75 0 0 1-.6 1.374A3.251 3.251 0 0 1 3 18.75ZM19.5 1.5H5.75c-.69 0-1.25.56-1.25 1.25v12.651A2.989 2.989 0 0 1 6 15h13.5Z"/><path d="M7 18.25a.25.25 0 0 1 .25-.25h5a.25.25 0 0 1 .25.25v5.01a.25.25 0 0 1-.397.201l-2.206-1.604a.25.25 0 0 0-.294 0L7.397 23.46a.25.25 0 0 1-.397-.2v-5.01Z"/></symbol>
 <symbol id="i-person-24" viewBox="0 0 24 24"><path d="M12 2.5a5.5 5.5 0 0 1 3.096 10.047 9.005 9.005 0 0 1 5.9 8.181.75.75 0 1 1-1.499.044 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.5-.045 9.005 9.005 0 0 1 5.9-8.18A5.5 5.5 0 0 1 12 2.5ZM8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"/></symbol>
@@ -125,7 +125,9 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
+    <div class="header-pill">
+      <div class="header-glass lg-host" id="header-glass" aria-hidden="true"></div>
+      <div class="header-inner">
       <a class="brand" href="#top" aria-label="OrbitHub v1.0 home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32"><g fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="1.2" opacity=".38"/><rect x="13" y="3" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="3" width="6" height="6" rx="1.2" opacity=".38"/><rect x="3" y="13" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="13" width="6" height="6" rx="1.2" opacity=".64"/><rect x="3" y="23" width="6" height="6" rx="1.2" opacity=".38"/><rect x="13" y="23" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="23" width="6" height="6" rx="1.2" opacity=".38"/></g><circle cx="16" cy="16" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="20.4" cy="11.6" r="1.8" fill="currentColor"/></svg>
@@ -135,15 +137,16 @@
       </a>
 
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#product">Product</a>
+        <a href="#product">Checks</a>
+        <a href="#backend">Backend</a>
         <a href="#signals">Signals</a>
-        <a href="#scan">X-Ray</a>
+        <a href="#scan">Scan</a>
         <a href="#identity">Identity</a>
         <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
-        <a class="header-github" href="https://github.com" target="_blank" rel="noopener noreferrer">
+        <a class="header-github" href="https://github.com/rahmamkamal14/orbithub" target="_blank" rel="noopener noreferrer">
           <svg class="octicon" aria-hidden="true"><use href="#i-mark-github"></use></svg>
           <span>GitHub</span>
         </a>
@@ -152,96 +155,63 @@
           <span></span><span></span>
         </button>
       </div>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </div>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav aria-label="Mobile navigation">
-      <a href="#product"><span>01</span> Product</a>
-      <a href="#signals"><span>02</span> Signals</a>
-      <a href="#scan"><span>03</span> X-Ray</a>
-      <a href="#identity"><span>04</span> Identity</a>
-      <a href="#faq"><span>05</span> FAQ</a>
+      <a href="#product"><span>01</span> Checks</a>
+      <a href="#backend"><span>02</span> Backend</a>
+      <a href="#signals"><span>03</span> Signals</a>
+      <a href="#scan"><span>04</span> Scan</a>
+      <a href="#identity"><span>05</span> Identity</a>
+      <a href="#faq"><span>06</span> FAQ</a>
     </nav>
     <div class="mobile-menu-actions">
-      <a class="btn btn-primary" href="#scan">Scan a repository <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-      <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener noreferrer"><svg class="octicon" aria-hidden="true"><use href="#i-mark-github"></use></svg> GitHub</a>
+      <a class="btn btn-primary" href="#scan">Scan a repo <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a class="btn btn-ghost" href="https://github.com/rahmamkamal14/orbithub" target="_blank" rel="noopener noreferrer"><svg class="octicon" aria-hidden="true"><use href="#i-mark-github"></use></svg> GitHub</a>
     </div>
     <div class="mobile-menu-grid" aria-hidden="true" id="mobile-menu-grid"></div>
   </div>
 
   <main id="main">
-    <section class="hero" id="top">
+    <section class="hero hero--light" id="top">
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
       <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-c" aria-hidden="true"></div>
 
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow eyebrow--dark"><span class="status-dot"></span> GitHub-native repository intelligence</p>
-          <h1>Turn your GitHub into a <span class="text-green">clear signal.</span></h1>
-          <p class="hero-lede">OrbitHub reads the public signals in your repository, shows what needs attention, and previews a safe next step — without touching your main branch.</p>
+          <p class="eyebrow">Read-only checks on public repos</p>
+          <h1>Read the repo.<br /><em>Change nothing.</em></h1>
+          <p class="hero-lede">Paste a public GitHub URL. It reads the README, license, topics, and commit history, then builds one report you can act on. No token required.</p>
+
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg btn-magnetic" href="#scan">
               <span class="btn-squares" aria-hidden="true"><i></i><i></i><i></i></span>
-              Scan a repository
+              Scan a repo
               <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </a>
             <button class="btn btn-ghost btn-lg" id="sample-cta" type="button">See a sample report</button>
           </div>
           <ul class="hero-trust">
-            <li><svg class="octicon" aria-hidden="true"><use href="#i-shield-check"></use></svg> Read-only by default</li>
-            <li><svg class="octicon" aria-hidden="true"><use href="#i-key"></use></svg> No sign-in required</li>
+            <li><svg class="octicon" aria-hidden="true"><use href="#i-shield-check"></use></svg> Read-only on this page</li>
+            <li><svg class="octicon" aria-hidden="true"><use href="#i-key"></use></svg> No token or sign-in</li>
             <li><svg class="octicon" aria-hidden="true"><use href="#i-git-branch"></use></svg> Main branch untouched</li>
           </ul>
         </div>
 
-        <div class="hero-visual" id="hero-visual">
-          <canvas id="orbital-canvas" aria-label="An animated three-dimensional contribution-square monolith representing a repository"></canvas>
-          <div class="hero-visual-fallback" aria-hidden="true" id="hero-fallback"></div>
-
-          <article class="hero-card hero-card-score">
-            <div class="hero-card-top">
-              <span class="kicker">Repo health</span>
-              <span class="hero-card-badge" id="hero-mode-badge">Sample</span>
-            </div>
-            <div class="hero-score-row">
-              <div class="score-ring score-ring--sm" id="hero-score-ring" style="--score:74">
-                <div class="score-ring-inner"><b id="hero-score">74</b><small>/100</small></div>
-              </div>
-              <div>
-                <strong id="hero-health-label">Good foundation</strong>
-                <small id="hero-findings">6 findings · 2 need attention</small>
-              </div>
-            </div>
-            <div class="hero-meter"><i id="hero-meter" style="width:74%"></i></div>
-          </article>
-
-          <article class="hero-card hero-card-contrib">
-            <div class="hero-card-top">
-              <span class="kicker">Contribution signal</span>
-              <svg class="octicon hero-card-icon" aria-hidden="true"><use href="#i-pulse"></use></svg>
-            </div>
-            <div class="hero-contrib-total"><b id="hero-contrib-total">116</b><span>commits · 12 weeks</span></div>
-            <div class="heatmap heatmap--mini" id="hero-heatmap" role="img" aria-label="Contribution activity"></div>
-            <div class="hero-contrib-foot"><span><i class="legend-dot"></i> Shipping consistently</span><span id="hero-momentum">+32%</span></div>
-          </article>
-
-          <article class="hero-card hero-card-branch">
-            <div class="hero-card-top">
-              <span class="kicker">Preview branch</span>
-              <span class="branch-live"><i></i> ready</span>
-            </div>
-            <div class="branch-name"><svg class="octicon" aria-hidden="true"><use href="#i-git-branch"></use></svg> orbithub/preview</div>
-            <ul class="branch-steps">
-              <li><i></i> README plan</li>
-              <li><i></i> .gitignore plan</li>
-              <li><i></i> Awaiting review</li>
-            </ul>
-            <small class="branch-note">main stays untouched</small>
-          </article>
+        <div class="skyline-stage lg-host" id="skyline-stage">
+          <iframe
+            class="skyline-frame"
+            id="skyline-frame"
+            src="vendor/contribution-skyline/index.html"
+            title="Interactive 3D contribution skyline: one bar per day for the last year"
+            loading="eager"
+            scrolling="no"
+          ></iframe>
         </div>
       </div>
 
@@ -249,7 +219,7 @@
         <div class="hero-footnote">
           <span><svg class="octicon" aria-hidden="true"><use href="#i-mark-github"></use></svg> Built on the GitHub REST API</span>
           <span><svg class="octicon" aria-hidden="true"><use href="#i-code"></use></svg> Octicons · MIT</span>
-          <span><svg class="octicon" aria-hidden="true"><use href="#i-sparkle"></use></svg> Mona Sans</span>
+          <span><svg class="octicon" aria-hidden="true"><use href="#i-paintbrush"></use></svg> Mona Sans + Instrument Serif</span>
         </div>
         <a class="scroll-cue" href="#product">Scroll to inspect <span aria-hidden="true">↓</span></a>
       </div>
@@ -259,12 +229,12 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">01 — The inspection suite</p>
-            <h2>Four lenses.<br />One clear next step.</h2>
+            <p class="eyebrow">The product</p>
+            <h2>Five capabilities.<br />One report.</h2>
           </div>
           <div class="section-head-copy">
-            <p>Every repository tells a story through its files, commits, docs, and language mix. OrbitHub turns those signals into a report you can actually act on.</p>
-            <a class="text-link" href="#scan">Run your first X-Ray <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <p>Six team repos cover the X-Ray, branch cleanup, profile fetch, identity analysis, and secret scanning. This page runs the X-Ray in the browser and mounts all five capabilities through the optional local gateway.</p>
+            <a class="text-link" href="#backend">Read the backend map <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </div>
         </div>
 
@@ -276,7 +246,7 @@
               <span class="module-index">01 / X-Ray</span>
             </div>
             <h3>Repo X-Ray</h3>
-            <p>Read documentation, activity, community, and risk signals in one pass. No cloning, no writes, no surprises.</p>
+            <p>Checks README, license, large files, junk files, and committed .env files. The C++ core compiles to WebAssembly and runs in the backend when the local gateway is on; browser checks add activity and community signals.</p>
             <div class="xray-visual" aria-hidden="true">
               <div class="xray-score">
                 <div class="score-ring score-ring--xs" style="--score:74"><div class="score-ring-inner"><b>74</b><small>/100</small></div></div>
@@ -285,11 +255,11 @@
               <div class="xray-checks">
                 <div class="xray-check is-good"><svg class="octicon"><use href="#i-check-circle"></use></svg><span>README.md</span><small>found</small></div>
                 <div class="xray-check is-bad"><svg class="octicon"><use href="#i-alert"></use></svg><span>LICENSE</span><small>missing</small></div>
-                <div class="xray-check is-warn"><svg class="octicon"><use href="#i-alert"></use></svg><span>.gitignore</span><small>review</small></div>
-                <div class="xray-check is-good"><svg class="octicon"><use href="#i-check-circle"></use></svg><span>Activity</span><small>recent</small></div>
+                <div class="xray-check is-good"><svg class="octicon"><use href="#i-check-circle"></use></svg><span>Large files</span><small>none</small></div>
+                <div class="xray-check is-good"><svg class="octicon"><use href="#i-check-circle"></use></svg><span>.env commit</span><small>none</small></div>
               </div>
             </div>
-            <a class="module-link" href="#scan">Run an X-Ray <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <a class="module-link" href="#scan">Run a scan <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </article>
 
           <article class="module-card module-card--narrow" data-tilt>
@@ -298,14 +268,14 @@
               <span class="module-icon"><svg class="octicon octicon-24" aria-hidden="true"><use href="#i-git-branch-24"></use></svg></span>
               <span class="module-index">02 / Branch</span>
             </div>
-            <h3>Branch Preview</h3>
-            <p>See exactly what would change before anything reaches GitHub. Every fix stays local until you approve it.</p>
+            <h3>Branch cleanup</h3>
+            <p>Plans safe cleanup: moves images and docs out of the root, removes junk and committed .env files, and fills missing README or .gitignore files. The local gateway shows the read-only plan; executing it in the repo API opens a pull request on an orbithub/cleanup-* branch, never on main.</p>
             <div class="branch-visual" aria-hidden="true">
               <div class="branch-line"><span class="branch-dot"></span><span class="branch-dot"></span><span class="branch-dot is-green"></span></div>
-              <div class="branch-labels"><span>main</span><span>orbithub/preview</span></div>
+              <div class="branch-labels"><span>main untouched</span><span>orbithub/cleanup-*</span></div>
               <div class="branch-files"><span><svg class="octicon"><use href="#i-file"></use></svg> README.md</span><span><svg class="octicon"><use href="#i-file"></use></svg> .gitignore</span></div>
             </div>
-            <a class="module-link" href="#scan">Preview a safe plan <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <a class="module-link" href="#scan">Preview a fix <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </article>
 
           <article class="module-card module-card--narrow" data-tilt>
@@ -315,23 +285,23 @@
               <span class="module-index">03 / Profile</span>
             </div>
             <h3>Profile</h3>
-            <p>Find the gaps that make your public work harder to read at a glance — bio, pinned work, topics, and docs.</p>
+            <p>Reads public profile data, pinned repos, language bytes, and topics with GraphQL and Redis caching, plus a C++ checklist for avatar, bio, pinned repositories, topics, and repo descriptions. The local gateway runs both.</p>
             <div class="profile-visual" aria-hidden="true">
               <div class="profile-mini-head"><span class="avatar-mini">MA</span><div><b>mohamed</b><small>Front-end developer</small></div></div>
               <div class="profile-mini-repos"><span><i class="repo-dot"></i> portfolio <small>TypeScript</small></span><span><i class="repo-dot is-blue"></i> orbit-ui <small>CSS</small></span></div>
               <div class="profile-mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
-            <a class="module-link" href="#identity">Improve your profile <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <a class="module-link" href="#identity">Open profile view <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </article>
 
-          <article class="module-card module-card--wide" data-tilt>
+          <article class="module-card module-card--narrow" data-tilt>
             <div class="module-squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="module-top">
-              <span class="module-icon"><svg class="octicon octicon-24" aria-hidden="true"><use href="#i-sparkle-24"></use></svg></span>
+              <span class="module-icon"><svg class="octicon octicon-24" aria-hidden="true"><use href="#i-person-24"></use></svg></span>
               <span class="module-index">04 / Identity</span>
             </div>
             <h3>Identity</h3>
-            <p>Use languages, topics, and recent momentum to suggest a direction for your next build — not a personality quiz.</p>
+            <p>Weighs languages by recency and matches dependencies against four tracks: Frontend, Data / AI, Mobile / Backend, and Systems. Adds confidence, checklist, and a three-step roadmap. The local gateway runs the C++ engine and report generator.</p>
             <div class="identity-mini" aria-hidden="true">
               <div class="identity-mini-bars">
                 <div><span>TypeScript</span><i style="--w:67%;--c:#3178C6"></i><b>67%</b></div>
@@ -341,7 +311,158 @@
               </div>
               <div class="identity-mini-note"><svg class="octicon"><use href="#i-light-bulb"></use></svg><span>Next cue: ship one public API-backed tool with clear docs.</span></div>
             </div>
-            <a class="module-link" href="#identity">Discover your direction <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <a class="module-link" href="#identity">Read your profile <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </article>
+
+          <article class="module-card module-card--narrow" data-tilt>
+            <div class="module-squares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="module-top">
+              <span class="module-icon"><svg class="octicon octicon-24" aria-hidden="true"><use href="#i-shield-lock-24"></use></svg></span>
+              <span class="module-index">05 / Secrets</span>
+            </div>
+            <h3>Secret Scanner</h3>
+            <p>Scans a local folder for API keys, tokens, passwords, AWS keys, GitHub tokens, and private keys. Masks matches and flags what to revoke. C++17 library and CLI; the local gateway scans selected repo text files and masks every match.</p>
+            <div class="secret-visual" aria-hidden="true">
+              <div class="secret-line"><span>app.env</span><code>api_key=••••••••</code><small>match</small></div>
+              <div class="secret-line"><span>deploy.yml</span><code>AKIA••••••••</code><small>revoke</small></div>
+              <div class="secret-line is-clean"><span>README.md</span><code>no pattern</code><small>clean</small></div>
+            </div>
+            <a class="module-link" href="#backend-secret-scanner">Backend details <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light backend" id="backend">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Backend modules</p>
+            <h2>Six repos.<br />One architecture.</h2>
+          </div>
+          <div class="section-head-copy">
+            <p>C++ cores decide; TypeScript talks to GitHub, mints tokens, writes cleanup branches, and records audit rows. The local gateway mounts all six repos behind read-only routes.</p>
+            <a class="text-link" href="#backend-list">Jump to the module map <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+        </div>
+
+        <div class="backend-flow">
+          <article>
+            <span>C++ cores</span>
+            <h3>No network or tokens</h3>
+            <p>X-Ray, Branch, Identity, Profile Core, and Secret Scanner are C++17. The cores compute findings, plans, classifications, and matches without GitHub tokens or a database.</p>
+          </article>
+          <article>
+            <span>TypeScript layer</span>
+            <h3>GitHub and storage</h3>
+            <p>Fetches REST and GraphQL data, caches X-Ray and profile results in Redis, authenticates the Branch GitHub App, runs Git Data writes, and stores audit logs in Postgres.</p>
+          </article>
+          <article>
+            <span>Integration today</span>
+            <h3>All six mounted</h3>
+            <p>The local gateway serves this static site and exposes <code>/api/health</code>, <code>/api/xray</code>, <code>/api/branch/preview</code>, <code>/api/identity</code>, <code>/api/profile</code>, and <code>/api/secrets</code>. Branch execute and rollback stay in the repo API because they need a GitHub App and PostgreSQL.</p>
+          </article>
+        </div>
+
+        <div class="backend-list" id="backend-list" role="list" aria-label="OrbitHub backend repositories">
+          <div class="backend-row backend-row--head" aria-hidden="true">
+            <span>Repo</span><span>Capability</span><span>Stack</span><span>Status</span>
+          </div>
+
+          <article class="backend-row" id="backend-xray" role="listitem" data-module="orbithub-xray">
+            <div class="backend-repo">
+              <a href="https://github.com/alikhaled007/orbithub-xray" target="_blank" rel="noopener noreferrer">orbithub-xray</a>
+              <small>Repo 1 of 6</small>
+            </div>
+            <div class="backend-role">
+              <b>Repo X-Ray</b>
+              <p>Five rules: missing README, missing license, files over 1 MiB, committed junk, and committed <code>.env</code> files. Score starts at 100 and subtracts each triggered rule once.</p>
+            </div>
+            <div class="backend-stack">C++17 core compiled to WebAssembly, TypeScript pipeline, GET handler. Optional Redis cache and 10 requests/min limit.</div>
+            <div class="backend-status">
+              <span class="is-ready" data-status-badge data-live-label="Runs here">Local gateway</span>
+              <p>Mounted at <code>/api/xray</code>. When <code>/api</code> is absent, the page falls back to its browser checks. Anonymous GitHub limit is 60 requests/hour without a token.</p>
+            </div>
+          </article>
+
+          <article class="backend-row" id="backend-branch" role="listitem" data-module="orbithub-branch">
+            <div class="backend-repo">
+              <a href="https://github.com/mohamedabdallahalsayed-code/OrbitHub-Branch" target="_blank" rel="noopener noreferrer">orbithub-branch</a>
+              <small>Repo 2 of 6</small>
+            </div>
+            <div class="backend-role">
+              <b>Branch cleanup</b>
+              <p>Plans safe cleanup: moves images and docs out of the root, deletes committed junk and <code>.env</code>, creates missing README and .gitignore files, rewrites relative links, then opens a PR on <code>orbithub/cleanup-*</code>. Source code is never moved and main is never written.</p>
+            </div>
+            <div class="backend-stack">C++17 planner and guard, TypeScript Node 22 handlers, GitHub App auth, Git Data API, PostgreSQL audit.</div>
+            <div class="backend-status">
+              <span class="is-ready" data-status-badge data-live-label="Preview ready">Local gateway</span>
+              <p>Preview at <code>/api/branch/preview</code>: the team C++ planner and TypeScript PlanService run read-only. Execute and rollback stay in the repo API and need a GitHub App and PostgreSQL audit.</p>
+            </div>
+          </article>
+
+          <article class="backend-row" id="backend-identity" role="listitem" data-module="orbithub-identity">
+            <div class="backend-repo">
+              <a href="https://github.com/retaajm1-svg/orbit-hub-identity-module" target="_blank" rel="noopener noreferrer">orbithub-identity</a>
+              <small>Repo 3 of 6</small>
+            </div>
+            <div class="backend-role">
+              <b>Identity analysis</b>
+              <p>Ranks Frontend, Data / AI, Mobile / Backend, and Systems from recency-weighted language bytes and dependency matches. Adds a confidence score, profile checklist, roadmap, and generated README.</p>
+            </div>
+            <div class="backend-stack">C++17 engine, TypeScript GraphQL pipeline, Drizzle schema for identities and roadmaps.</div>
+            <div class="backend-status">
+              <span class="is-ready" data-status-badge data-live-label="Runs here">Local gateway</span>
+              <p>Mounted at <code>/api/identity</code>: the team C++ engine and TypeScript report run on public REST data, or their GraphQL query when <code>GITHUB_TOKEN</code> is set.</p>
+            </div>
+          </article>
+
+          <article class="backend-row" id="backend-profile" role="listitem" data-module="orbithub-profile">
+            <div class="backend-repo">
+              <a href="https://github.com/janaeliela18/OrbitHub" target="_blank" rel="noopener noreferrer">orbithub-profile</a>
+              <small>Repo 4 of 6</small>
+            </div>
+            <div class="backend-role">
+              <b>Profile fetch</b>
+              <p>Reads a GitHub profile, top 50 repos, language bytes, pinned repos, topics, and dependency files. The GraphQL pipeline validates usernames with Zod, caches for 15 minutes, and keeps a 24-hour stale copy for rate limits.</p>
+            </div>
+            <div class="backend-stack">Express server and Upstash Redis prototype, TypeScript GraphQL and REST fetchers, Zod schemas.</div>
+            <div class="backend-status">
+              <span class="is-ready" data-status-badge data-live-label="Runs here">Local gateway</span>
+              <p>Mounted at <code>/api/profile</code>: the team GraphQL pipeline runs with <code>GITHUB_TOKEN</code> and falls back to public REST. Their Express prototype needs dependencies and Redis, so the gateway calls the pipeline directly.</p>
+            </div>
+          </article>
+
+          <article class="backend-row" id="backend-profile-core" role="listitem" data-module="orbithub-profile-core">
+            <div class="backend-repo">
+              <a href="https://github.com/rahmamkamal14/orbithub" target="_blank" rel="noopener noreferrer">orbithub-profile-core</a>
+              <small>OrbitHub/ folder in main repo</small>
+            </div>
+            <div class="backend-role">
+              <b>Profile checklist library</b>
+              <p>Header-only C++ checklist for avatar, bio, pinned repos, and repo descriptions plus topics. Prints a pass score and suggestions ordered by priority.</p>
+            </div>
+            <div class="backend-stack">C++17 headers and a demo main.cpp. No build file or server.</div>
+            <div class="backend-status">
+              <span class="is-ready" data-status-badge data-live-label="Runs here">Local gateway</span>
+              <p>Their C++ headers compile into an adapter called by <code>/api/profile</code>. Thresholds: avatar, non-empty bio, 3 pinned repos, and description plus topics on every checked repo.</p>
+            </div>
+          </article>
+
+          <article class="backend-row" id="backend-secret-scanner" role="listitem" data-module="orbithub-secret-scanner">
+            <div class="backend-repo">
+              <a href="https://github.com/basantezzat2007-lgtm/OrbitHub" target="_blank" rel="noopener noreferrer">orbithub-secret-scanner</a>
+              <small>Repo 6 of 6</small>
+            </div>
+            <div class="backend-role">
+              <b>Secret Scanner</b>
+              <p>Recursively scans a file or folder for API keys, generic secrets, passwords, tokens, AWS keys, GitHub tokens, and private key headers. Masks matches and warns which credentials to revoke.</p>
+            </div>
+            <div class="backend-stack">C++17 library and CLI, CMake, GoogleTest. Separate Shannon entropy analyzer.</div>
+            <div class="backend-status">
+              <span class="is-ready" data-status-badge data-live-label="Runs here">Local gateway</span>
+              <p>Mounted at <code>/api/secrets</code>: the team C++ scanner runs over selected text files from the repo tree. Their entropy analyzer is compiled into the binary but not called by the scanner yet.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -350,13 +471,13 @@
     <section class="section section--dark workflow" id="how-it-works">
       <div class="container workflow-inner">
         <div class="workflow-head">
-          <p class="eyebrow eyebrow--dark">02 — How it works</p>
-          <h2>From URL to next step in one read-only pass.</h2>
-          <p class="section-lede">No installs, no OAuth, no branch permissions. Paste a public repository and read the signals already there.</p>
-          <a class="btn btn-primary" href="#scan">Try it on a repo <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <p class="eyebrow eyebrow--dark">How it works</p>
+          <h2>One URL in. One report out.</h2>
+          <p class="section-lede">This page needs no installs, OAuth, or branch permissions. Paste a public repo and read what is already public.</p>
+          <a class="btn btn-primary" href="#scan">Scan a repo <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           <div class="workflow-note">
             <svg class="octicon" aria-hidden="true"><use href="#i-shield-check"></use></svg>
-            <span>OrbitHub never writes to your repository. Preview plans are generated locally.</span>
+            <span>This page never writes to your repository. Previews and suggested files stay in your browser.</span>
           </div>
         </div>
 
@@ -364,8 +485,8 @@
           <li class="workflow-step reveal">
             <div class="step-number">01</div>
             <div>
-              <h3>Connect a public repository</h3>
-              <p>Paste a GitHub URL or <code>owner/repo</code>. The scan uses the public REST API, so no sign-in is required.</p>
+              <h3>Paste a public repo URL</h3>
+              <p>Paste a GitHub URL or <code>owner/repo</code>. The scan reads public GitHub data, so no sign-in is required.</p>
               <div class="step-visual step-visual-url">
                 <svg class="octicon" aria-hidden="true"><use href="#i-mark-github"></use></svg>
                 <span>github.com/mohamed/portfolio</span>
@@ -376,7 +497,7 @@
           <li class="workflow-step reveal">
             <div class="step-number">02</div>
             <div>
-              <h3>Read the X-Ray</h3>
+              <h3>Read what is missing</h3>
               <p>See a health score, prioritized findings, language mix, activity, and the exact evidence behind every signal.</p>
               <div class="step-visual step-visual-checks">
                 <span><svg class="octicon"><use href="#i-check-circle"></use></svg> README found</span>
@@ -388,8 +509,8 @@
           <li class="workflow-step reveal">
             <div class="step-number">03</div>
             <div>
-              <h3>Preview a safe plan</h3>
-              <p>Generate suggested files and a branch-ready plan. Copy a fix or export the report; nothing is pushed without you.</p>
+              <h3>Apply the fix yourself</h3>
+              <p>Generate suggested files and a branch-ready plan. Copy a fix or export the report; this page does not push, commit, or open a pull request.</p>
               <div class="step-visual step-visual-branch">
                 <span class="branch-chip"><svg class="octicon"><use href="#i-git-branch"></use></svg> orbithub/preview</span>
                 <span class="branch-chip is-muted">main untouched</span>
@@ -404,12 +525,12 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">03 — Signal atlas</p>
-            <h2>A repository is more than a file tree.</h2>
+            <p class="eyebrow">What it reads</p>
+            <h2>README, license, topics, commits.</h2>
           </div>
           <div class="section-head-copy">
-            <p>OrbitHub reads four signal families. Switch between them to see what the X-Ray looks at and how each one changes the next step.</p>
-            <span class="live-pill"><span class="status-dot"></span> Live preview</span>
+            <p>Four signal families. Switch tabs to see what each one checks and what it changes in the report.</p>
+            <span class="live-pill">Live preview</span>
           </div>
         </div>
 
@@ -454,9 +575,9 @@
     <section class="section section--light scan-section" id="scan">
       <div class="container">
         <div class="scan-head">
-          <p class="eyebrow">04 — Run the X-Ray</p>
-          <h2>See what your repository is trying to tell you.</h2>
-          <p class="section-lede">Paste any public GitHub repository. OrbitHub reads the metadata, files, languages, commits, and root-level text — then builds a report you can act on.</p>
+          <p class="eyebrow">Scan a repo</p>
+          <h2>Paste a URL. Read the report.</h2>
+          <p class="section-lede">Any public GitHub repository. OrbitHub reads metadata, files, languages, commits, and root text, then builds a report you can act on.</p>
         </div>
 
         <form class="scan-form" id="scan-form" novalidate>
@@ -464,7 +585,7 @@
             <svg class="octicon scan-input-icon" aria-hidden="true"><use href="#i-mark-github"></use></svg>
             <input id="repo-url" name="repo-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" value="mohamed/portfolio" placeholder="github.com/owner/repository" aria-label="GitHub repository URL or owner/repo" aria-describedby="scan-helper" required />
             <button class="btn btn-primary" id="scan-button" type="submit">
-              <span class="btn-label">Run X-Ray</span>
+              <span class="btn-label">Run the scan</span>
               <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
             </button>
           </div>
@@ -476,12 +597,11 @@
               <button class="chip" type="button" data-sample="facebook/react">facebook/react</button>
             </div>
             <div class="api-status" id="api-status">
-              <span class="status-dot"></span>
               <span id="api-status-text">Public API · 60 requests/hour</span>
               <button class="token-link" id="token-button" type="button">Add token</button>
             </div>
           </div>
-          <p class="scan-helper" id="scan-helper">No sign-in needed for public repositories. OrbitHub never modifies your repository during a scan.</p>
+          <p class="scan-helper" id="scan-helper">No sign-in needed for public repos. This page never modifies your repository.</p>
         </form>
 
         <div class="dashboard" id="dashboard" aria-live="polite">
@@ -493,10 +613,10 @@
     <section class="section section--light identity" id="identity">
       <div class="container identity-inner">
         <div class="identity-copy">
-          <p class="eyebrow">05 — Developer identity</p>
-          <h2>Make the work you ship easier to recognize.</h2>
-          <p class="section-lede">Your repositories already describe your direction. OrbitHub turns their languages, topics, and momentum into a profile you can act on.</p>
-          <button class="btn btn-primary" id="identity-button" type="button">Generate profile snapshot <svg class="octicon" aria-hidden="true"><use href="#i-sparkle"></use></svg></button>
+          <p class="eyebrow">Your developer profile</p>
+          <h2>A profile built from what you actually ship.</h2>
+          <p class="section-lede">Your repos already show what you work on. This page groups their languages, topics, and recent commits into a snapshot you can read. The C++ Identity engine behind the backend adds track scoring, confidence, a checklist, and a roadmap.</p>
+          <button class="btn btn-primary" id="identity-button" type="button">Generate profile snapshot</button>
           <p class="identity-hint" id="identity-hint"><svg class="octicon" aria-hidden="true"><use href="#i-info"></use></svg> Uses the last scanned owner or a sample profile.</p>
         </div>
 
@@ -528,12 +648,12 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow eyebrow--dark">06 — Trust by design</p>
-            <h2>Read the signals. Keep the keys.</h2>
+            <p class="eyebrow eyebrow--dark">Read-only demo</p>
+            <h2>This page only reads.</h2>
           </div>
           <div class="section-head-copy">
-            <p>OrbitHub is a read-only lens. The browser talks directly to the public GitHub API — there is no OrbitHub server in the middle.</p>
-            <span class="live-pill live-pill--dark"><span class="status-dot"></span> No write scopes</span>
+            <p>The browser talks straight to the public GitHub API. When the local gateway is running, the page also calls its read-only <code>/api</code> routes for X-Ray, Branch preview, Identity, Profile, and Secret Scanner. No hosted OrbitHub service stores the report.</p>
+            <span class="live-pill live-pill--dark">No write scopes</span>
           </div>
         </div>
 
@@ -541,25 +661,25 @@
           <article class="trust-card reveal">
             <svg class="octicon octicon-24" aria-hidden="true"><use href="#i-shield-check-24"></use></svg>
             <h3>Read-only by design</h3>
-            <p>The scan only calls <code>GET</code> endpoints. No branch creation, no commits, no pull requests, no repository settings.</p>
+            <p>This page only calls <code>GET</code> endpoints. No branch creation, no commits, no pull requests. The gateway exposes Branch's preview planner only; execute and rollback stay in the repo's own API and are not connected here.</p>
           </article>
           <article class="trust-card reveal">
             <svg class="octicon octicon-24" aria-hidden="true"><use href="#i-eye-closed"></use></svg>
             <h3>Nothing stored</h3>
-            <p>Results live in the page. There is no OrbitHub database, no analytics on repository contents, and no secret storage.</p>
+            <p>Results live in the page. No hosted OrbitHub database, analytics, or secret storage. The local gateway caches GitHub responses in memory for a few minutes and returns masked secret findings only.</p>
           </article>
           <article class="trust-card reveal">
             <svg class="octicon octicon-24" aria-hidden="true"><use href="#i-git-branch-24"></use></svg>
             <h3>Main stays untouched</h3>
-            <p>Suggested files and branch plans are generated locally. You copy or download a plan only when you choose to.</p>
+            <p>Suggested files and branch plans are generated in the page. The backend Branch module writes only to <code>orbithub/cleanup-*</code> branches through a pull request, never to main; the gateway route here only previews the plan.</p>
           </article>
         </div>
 
-        <div class="trust-terminal reveal" aria-label="The read-only API calls OrbitHub makes">
+        <div class="trust-terminal reveal" aria-label="The read-only API calls this page makes">
           <div class="terminal-bar">
             <span class="terminal-dots"><i></i><i></i><i></i></span>
-            <span>orbit-xray — permission manifest</span>
-            <span class="terminal-badge">read-only</span>
+            <span>repo scan · read-only manifest</span>
+            <span class="terminal-badge">this page</span>
           </div>
           <div class="terminal-body">
             <div><span class="c-muted"># public metadata</span></div>
@@ -568,6 +688,9 @@
             <div><span class="c-green">GET</span> <span class="c-blue">/repos/:owner/:repo/contents</span></div>
             <div><span class="c-green">GET</span> <span class="c-blue">/repos/:owner/:repo/commits</span></div>
             <div><span class="c-green">GET</span> <span class="c-blue">/repos/:owner/:repo/stats/commit_activity</span></div>
+            <div><span class="c-muted"># optional local gateway, read-only GET</span></div>
+            <div><span class="c-green">GET</span> <span class="c-blue">/api/xray · /api/branch/preview · /api/identity</span></div>
+            <div><span class="c-green">GET</span> <span class="c-blue">/api/profile · /api/secrets</span></div>
             <div><span class="c-muted"># no POST · no PUT · no PATCH · no DELETE</span></div>
             <div><span class="c-green">→</span> <span class="c-muted">Requests go from this browser to api.github.com.</span></div>
           </div>
@@ -578,7 +701,7 @@
     <section class="section section--light faq" id="faq">
       <div class="container faq-inner">
         <div class="faq-head">
-          <p class="eyebrow">07 — Questions</p>
+          <p class="eyebrow">Questions</p>
           <h2>Before you paste a URL.</h2>
           <p class="section-lede">A few honest answers about what the scan can and cannot see.</p>
           <a class="text-link" href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">Read the GitHub REST docs <svg class="octicon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
@@ -586,16 +709,16 @@
 
         <div class="faq-list">
           <details class="faq-item" name="faq" open>
-            <summary>Does OrbitHub modify my repository?<span class="faq-icon" aria-hidden="true">+</span></summary>
-            <p>No. The scan only uses GitHub's read-only <code>GET</code> endpoints. Suggested files and branch plans are generated in your browser; nothing is pushed, committed, or opened as a pull request.</p>
+            <summary>Does this page modify my repository?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p>No. This page only uses GitHub's read-only <code>GET</code> endpoints. Suggested files, fixes, and branch plans are generated in your browser; this page never pushes, commits, or opens a pull request. The separate Branch backend module can open a PR on an <code>orbithub/cleanup-*</code> branch through a GitHub App, and never writes main.</p>
           </details>
           <details class="faq-item" name="faq">
             <summary>Do I need to sign in?<span class="faq-icon" aria-hidden="true">+</span></summary>
             <p>No for public repositories. You can optionally add a fine-grained read-only token for a higher API rate limit. It is stored in this tab's <code>sessionStorage</code> and sent only to <code>api.github.com</code>.</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>What does the X-Ray actually check?<span class="faq-icon" aria-hidden="true">+</span></summary>
-            <p>Documentation presence and depth, recent activity, repository size and large files, license and community files, open-issue load, language mix, and root-level text files for common secret patterns. It does not clone the repository or scan every file.</p>
+            <summary>What does the scan actually check?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p>Documentation presence and depth, recent activity, repository size and large files, license and community files, open-issue load, language mix, and root-level text files for common secret patterns. When the local gateway is running, the team engines add their own results: X-Ray score and findings, a Branch cleanup preview, Identity track analysis, Profile data with a checklist, and Secret Scanner pattern matches. The scanner reads selected text files from the repo tree; nothing clones the repository or scans every file.</p>
           </details>
           <details class="faq-item" name="faq">
             <summary>Can it scan private repositories?<span class="faq-icon" aria-hidden="true">+</span></summary>
@@ -607,7 +730,7 @@
           </details>
           <details class="faq-item" name="faq">
             <summary>Where does my data go?<span class="faq-icon" aria-hidden="true">+</span></summary>
-            <p>Nowhere else. Requests go directly from your browser to <code>api.github.com</code>. There is no OrbitHub backend, database, or content analytics layer. Refreshing the page clears the report.</p>
+            <p>Requests go from your browser to <code>api.github.com</code>. If you run the local gateway, the page also calls that local server, which fetches public GitHub data, runs the team modules, and caches responses in memory. There is no hosted OrbitHub backend, database, or analytics layer. Refreshing the page clears the report.</p>
           </details>
         </div>
       </div>
@@ -616,12 +739,12 @@
     <section class="cta-section" id="cta">
       <div class="cta-grid" aria-hidden="true"></div>
       <div class="container cta-inner">
-        <p class="eyebrow eyebrow--dark"><span class="status-dot"></span> Ready when you are</p>
-        <h2>Your next commit should tell a clearer story.</h2>
-        <p>Run a read-only X-Ray, pick the highest-impact fix, and preview it before anything reaches your main branch.</p>
+        <p class="eyebrow eyebrow--dark">Ready when you are</p>
+        <h2>Fix the first thing it finds.</h2>
+        <p>Run the scan, pick the highest-impact fix, and preview it in your browser. Nothing touches your main branch.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg btn-magnetic" href="#scan">Scan a repository <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
-          <a class="btn btn-ghost btn-lg" href="#product">Explore the modules</a>
+          <a class="btn btn-primary btn-lg btn-magnetic" href="#scan">Scan a repo <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a class="btn btn-ghost btn-lg" href="#backend">Backend modules</a>
         </div>
         <div class="cta-contrib" id="cta-contrib" aria-hidden="true"></div>
       </div>
@@ -629,47 +752,69 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="OrbitHub home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32"><g fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="1.2" opacity=".38"/><rect x="13" y="3" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="3" width="6" height="6" rx="1.2" opacity=".38"/><rect x="3" y="13" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="13" width="6" height="6" rx="1.2" opacity=".64"/><rect x="3" y="23" width="6" height="6" rx="1.2" opacity=".38"/><rect x="13" y="23" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="23" width="6" height="6" rx="1.2" opacity=".38"/></g><circle cx="16" cy="16" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="20.4" cy="11.6" r="1.8" fill="currentColor"/></svg>
-          </span>
-          <span class="brand-word">Orbit<span>Hub</span></span>
-        </a>
-        <p>Clean repositories. Clear developer identity. A read-only signal layer for student developers.</p>
-        <div class="footer-social">
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="octicon" aria-hidden="true"><use href="#i-mark-github"></use></svg></a>
-          <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer" aria-label="GitHub REST API documentation"><svg class="octicon" aria-hidden="true"><use href="#i-book"></use></svg></a>
-          <a href="#scan" aria-label="Scan a repository"><svg class="octicon" aria-hidden="true"><use href="#i-search"></use></svg></a>
+    <div class="container">
+      <div class="footer-monograms" aria-hidden="true">
+        <svg class="footer-frieze" focusable="false">
+          <defs>
+            <pattern id="footer-monogram" width="84" height="34" patternUnits="userSpaceOnUse">
+              <rect x="0.5" y="0.5" width="33" height="33" rx="7" fill="none" stroke="currentColor" stroke-opacity=".24"/>
+              <use href="#i-orbit" x="8" y="8" width="18" height="18" opacity=".3"/>
+              <rect x="42.5" y="0.5" width="33" height="33" rx="7" fill="currentColor" fill-opacity=".26"/>
+              <use href="#i-orbit" x="50" y="8" width="18" height="18" color="#f7f4fb"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="34" fill="url(#footer-monogram)"/>
+        </svg>
+      </div>
+
+      <div class="footer-lead">
+        <p class="footer-statement">No writes from this page. No token. No server required.</p>
+        <a class="footer-scan" href="#scan">Scan a repo <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="OrbitHub home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><g fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="1.2" opacity=".38"/><rect x="13" y="3" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="3" width="6" height="6" rx="1.2" opacity=".38"/><rect x="3" y="13" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="13" width="6" height="6" rx="1.2" opacity=".64"/><rect x="3" y="23" width="6" height="6" rx="1.2" opacity=".38"/><rect x="13" y="23" width="6" height="6" rx="1.2" opacity=".64"/><rect x="23" y="23" width="6" height="6" rx="1.2" opacity=".38"/></g><circle cx="16" cy="16" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="20.4" cy="11.6" r="1.8" fill="currentColor"/></svg>
+            </span>
+            <span class="brand-word">Orbit<span>Hub</span></span>
+          </a>
+          <p>A read-only repo X-Ray in your browser. Six team repos behind the backend. Built at EPNU.</p>
+          <p class="footer-meta">v1.0 · static</p>
         </div>
+
+        <nav class="footer-col" aria-label="Product">
+          <h3>Product</h3>
+          <a href="#backend-xray">Repo X-Ray</a>
+          <a href="#backend-branch">Branch</a>
+          <a href="#backend-profile">Profile</a>
+          <a href="#backend-identity">Identity</a>
+          <a href="#backend-secret-scanner">Secret Scanner</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Document">
+          <h3>Document</h3>
+          <a href="#backend">Backend modules</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#signals">Signals</a>
+          <a href="#trust">Trust &amp; safety</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Contact">
+          <h3>Contact</h3>
+          <a href="https://github.com/rahmamkamal14/orbithub" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="mailto:hello@orbithub.dev">hello@orbithub.dev</a>
+          <a href="mailto:epnu.itm@gmail.com">epnu.itm@gmail.com</a>
+        </nav>
       </div>
-      <div class="footer-col">
-        <h3>Product</h3>
-        <a href="#product">Repo X-Ray</a>
-        <a href="#product">Branch Preview</a>
-        <a href="#identity">Profile</a>
-        <a href="#identity">Identity</a>
+
+      <div class="footer-bottom">
+        <p>© 2026 OrbitHub · Built at EPNU.</p>
+        <p class="footer-disclaimer">Not affiliated with GitHub, Inc.</p>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
-      <div class="footer-col">
-        <h3>Resources</h3>
-        <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">GitHub REST API</a>
-        <a href="https://primer.style/octicons/" target="_blank" rel="noopener noreferrer">Octicons</a>
-        <a href="https://github.com/github/mona-sans" target="_blank" rel="noopener noreferrer">Mona Sans</a>
-        <a href="https://brand.github.com/graphic-elements" target="_blank" rel="noopener noreferrer">GitHub brand elements</a>
-      </div>
-      <div class="footer-col">
-        <h3>Project</h3>
-        <a href="#faq">FAQ</a>
-        <a href="#trust">Trust &amp; safety</a>
-        <a href="https://www.birzeit.edu/" target="_blank" rel="noopener noreferrer">Birzeit University</a>
-        <a href="mailto:hello@orbithub.dev">hello@orbithub.dev</a>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© 2026 OrbitHub. A student project at Birzeit University.</p>
-      <p>Not affiliated with GitHub, Inc. Built with <a href="https://primer.style/octicons/" target="_blank" rel="noopener noreferrer">Octicons</a> and <a href="https://github.com/github/mona-sans" target="_blank" rel="noopener noreferrer">Mona Sans</a>.</p>
-      <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
@@ -728,10 +873,13 @@
     </div>
   </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-glass lg-host" id="toast-glass" data-lg-dark aria-hidden="true"></span>
+    <span class="toast-content" id="toast-content"></span>
+  </div>
 
   <script src="github.js" defer></script>
+  <script src="vendor/liquid-glass/liquid-glass.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="scene.js" defer></script>
 </body>
 </html>
