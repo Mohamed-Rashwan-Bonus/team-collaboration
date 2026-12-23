@@ -98,7 +98,7 @@ team-collaboration/   الموقع الثابت والباك اند (هذا ال
 ├── app.js
 ├── github.js
 ├── start-orbithub.cmd  تشغيل البوابة المحلية
-├── assets/           الأيقونات والخطوط
+├── assets/           الأيقونات والخطوط وصور التيم
 ├── vendor/           محرك الزجاج السائل ومكوّن Skyline
 ├── backend/          البوابة والوحدات الست
 └── README.md / README.ar.md

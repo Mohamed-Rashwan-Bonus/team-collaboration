@@ -64,6 +64,7 @@ Only the Branch backend can write to GitHub, and only through its GitHub App on 
 - **Rate-limit aware** error states with reset timing, plus clear handling for missing repositories and network failures.
 - **Backend map** covering all six team repositories, their stack, status, and limits.
 - **Backend suite tabs** when the local gateway is running: Branch plan preview, Identity analysis, Profile with checklist, and Secret Scanner findings, all from the team's own code.
+- **Team credits** with local copies of each contributor's public GitHub avatar, module links, and a thank-you to the seven developers behind OrbitHub.
 - **Accessible, responsive UI** with keyboard support, focus management, reduced-motion support, and a graceful glass fallback.
 
 ---
@@ -180,7 +181,8 @@ team-collaboration/        This repository (static site + backend suite)
 ├── assets/
 │   ├── icons.svg          Octicon sprite source
 │   ├── favicon.svg        Site icon
-│   └── fonts/             Self-hosted Instrument Serif, Mona Sans, Mona Sans Mono
+│   ├── fonts/             Self-hosted Instrument Serif, Mona Sans, Mona Sans Mono
+│   └── team/              Local copies of the team's public GitHub avatars
 ├── vendor/
 │   ├── contribution-skyline/  Vendored 21st.dev skyline demo (MIT)
 │   └── liquid-glass/          Vendored liquid-glass engine (MIT)
