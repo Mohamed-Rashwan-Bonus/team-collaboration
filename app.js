@@ -16,7 +16,7 @@
     report: null,
     signal: 'docs',
     scanning: false,
-    controller: null,
+    scan: null,
     currentFix: null,
     toastTimer: null,
     menuTimer: null,
@@ -314,7 +314,7 @@
         <div>
           <p class="kicker">Branch · local backend</p>
           <h4>${esc(plan.proposedBranchName)}</h4>
-          <p>Base branch <code>${esc(plan.baseBranch)}</code> stays untouched. The C++ planner produced this cleanup plan from public GitHub data.</p>
+          <p>Base branch <code>${esc(plan.baseBranch)}</code> stays untouched. The TypeScript planner produced this cleanup plan from public GitHub data, and the C++17 guard checked the branch and operations.</p>
         </div>
         <span class="engine-pill ${plan.executable ? 'is-ready' : 'is-alert'}">${plan.executable ? 'Preview ready' : 'Not executable'}</span>
       </div>
@@ -705,12 +705,15 @@
     });
   }
 
-  function renderReport(report) {
+  function renderReport(report, tabKey) {
     state.report = report;
     const dashboard = $('#dashboard');
     if (dashboard) {
       dashboard.innerHTML = reportMarkup(report);
       bindReport(report);
+      const tabs = $$('.report-tab', dashboard);
+      const wanted = tabKey && tabs.some((tab) => tab.dataset.reportTab === tabKey) ? tabKey : 'findings';
+      if (tabs.length) selectReportTab(wanted);
     }
     renderSignals(report, state.signal);
     renderIdentity(report);
@@ -821,25 +824,31 @@
     return 'High friction';
   }
 
-  async function fetchBackendXray(fullName, signal) {
-    try {
-      const response = await fetch(`/api/xray?repo=${encodeURIComponent(fullName)}`, {
-        signal,
-        headers: { Accept: 'application/json' },
-      });
-      if (!response.ok) return null;
-      const data = await response.json();
-      if (!data || typeof data.score !== 'number' || !Array.isArray(data.findings)) return null;
-      return data;
-    } catch (error) {
-      return null;
+  const BACKEND_TIMEOUT = 15000;
+
+  /* Optional backend routes get their own deadline so a slow repo can never hold the report hostage. */
+  function timedSignal(parent, timeoutMs) {
+    const controller = new AbortController();
+    const forward = () => controller.abort();
+    if (parent) {
+      if (parent.aborted) controller.abort();
+      else parent.addEventListener('abort', forward, { once: true });
     }
+    const timer = setTimeout(() => controller.abort(), timeoutMs || BACKEND_TIMEOUT);
+    return {
+      signal: controller.signal,
+      release() {
+        clearTimeout(timer);
+        if (parent) parent.removeEventListener('abort', forward);
+      },
+    };
   }
 
-  async function fetchBackendModule(url, signal, validate) {
+  async function fetchBackendJson(url, signal, validate, timeoutMs) {
+    const gate = timedSignal(signal, timeoutMs);
     try {
       const response = await fetch(url, {
-        signal,
+        signal: gate.signal,
         headers: { Accept: 'application/json' },
       });
       if (!response.ok) return null;
@@ -847,18 +856,29 @@
       return data && validate(data) ? data : null;
     } catch (error) {
       return null;
+    } finally {
+      gate.release();
     }
   }
 
-  function fetchBackendSuite(parsed, signal) {
+  function fetchBackendXray(fullName, signal) {
+    return fetchBackendJson(
+      `/api/xray?repo=${encodeURIComponent(fullName)}`,
+      signal,
+      (data) => typeof data.score === 'number' && Array.isArray(data.findings),
+      15000
+    );
+  }
+
+  function startBackendSuite(parsed, signal) {
     const repo = encodeURIComponent(parsed.fullName);
     const user = encodeURIComponent(parsed.owner);
-    return Promise.all([
-      fetchBackendModule(`/api/branch/preview?repo=${repo}`, signal, (data) => Boolean(data.plan) && typeof data.plan === 'object'),
-      fetchBackendModule(`/api/identity?username=${user}`, signal, (data) => Boolean(data.analysis) && typeof data.analysis === 'object'),
-      fetchBackendModule(`/api/profile?username=${user}`, signal, (data) => Boolean(data.profile) && typeof data.profile === 'object'),
-      fetchBackendModule(`/api/secrets?repo=${repo}`, signal, (data) => Array.isArray(data.findings) && typeof data.scannedFiles === 'number'),
-    ]);
+    return {
+      branch: fetchBackendJson(`/api/branch/preview?repo=${repo}`, signal, (data) => Boolean(data.plan) && typeof data.plan === 'object', 22000),
+      identity: fetchBackendJson(`/api/identity?username=${user}`, signal, (data) => Boolean(data.analysis) && typeof data.analysis === 'object'),
+      profile: fetchBackendJson(`/api/profile?username=${user}`, signal, (data) => Boolean(data.profile) && typeof data.profile === 'object'),
+      secrets: fetchBackendJson(`/api/secrets?repo=${repo}`, signal, (data) => Array.isArray(data.findings) && typeof data.scannedFiles === 'number'),
+    };
   }
 
   function mapBackendFinding(finding) {
@@ -924,8 +944,20 @@
       wrap.classList.remove('is-error');
       input.value = parsed.fullName;
 
+      if (state.scan) {
+        state.scan.active = false;
+        state.scan.controller.abort();
+      }
+      const scan = {
+        active: true,
+        controller: new AbortController(),
+        report: null,
+        applied: {},
+        pending: {},
+        suiteReady: 0,
+      };
+      state.scan = scan;
       state.scanning = true;
-      state.controller = new AbortController();
       button.disabled = true;
       button.classList.add('is-loading');
       const label = $('.btn-label', button);
@@ -933,36 +965,73 @@
       renderLoading(parsed.fullName);
       scrollToDashboard();
 
+      const dashboard = $('#dashboard');
+      const isCurrent = () => state.scan === scan && scan.active;
+
+      const applyToReport = (key, data) => {
+        if (key === 'xray') applyBackendXray(scan.report, data);
+        else if (key === 'branch') scan.report.branchPlan = data.plan;
+        else if (key === 'identity') scan.report.identityBackend = data;
+        else if (key === 'profile') scan.report.profileBackend = data;
+        else if (key === 'secrets') scan.report.secretScan = data;
+      };
+
+      const rerender = () => {
+        if (!isCurrent() || !scan.report || !dashboard) return;
+        const active = $('.report-tab[aria-selected="true"]', dashboard);
+        renderReport(scan.report, active ? active.dataset.reportTab : 'findings');
+      };
+
+      const applyBackend = (key, data) => {
+        if (!data || !isCurrent() || scan.applied[key]) return;
+        scan.applied[key] = true;
+        if (key !== 'xray') scan.suiteReady += 1;
+        if (!scan.report) {
+          scan.pending[key] = data;
+          return;
+        }
+        applyToReport(key, data);
+        rerender();
+      };
+
+      const announce = () => {
+        if (!isCurrent() || !scan.report) return;
+        const remaining = scan.report.rateLimit && scan.report.rateLimit.remaining;
+        toast(`X-Ray ready for ${parsed.fullName}${scan.suiteReady ? ` · backend suite ${scan.suiteReady}/4` : ''}${remaining !== null && remaining !== undefined ? ` · ${remaining} API calls left` : ''}`);
+      };
+
+      const suite = startBackendSuite(parsed, scan.controller.signal);
+      const pendingBackends = [
+        fetchBackendXray(parsed.fullName, scan.controller.signal).then((data) => applyBackend('xray', data)),
+        ...['branch', 'identity', 'profile', 'secrets'].map((key) => suite[key].then((data) => applyBackend(key, data))),
+      ];
+      Promise.allSettled(pendingBackends).then(announce);
+
       try {
-        const [report, xray, suite] = await Promise.all([
-          OrbitHub.scanRepo({
-            owner: parsed.owner,
-            repo: parsed.repo,
-            signal: state.controller.signal,
-            onProgress: updateLoading,
-          }),
-          fetchBackendXray(parsed.fullName, state.controller.signal),
-          fetchBackendSuite(parsed, state.controller.signal),
-        ]);
-        if (xray) applyBackendXray(report, xray);
-        const [branch, identity, profile, secrets] = suite;
-        if (branch) report.branchPlan = branch.plan;
-        if (identity) report.identityBackend = identity;
-        if (profile) report.profileBackend = profile;
-        if (secrets) report.secretScan = secrets;
+        const report = await OrbitHub.scanRepo({
+          owner: parsed.owner,
+          repo: parsed.repo,
+          signal: scan.controller.signal,
+          onProgress: updateLoading,
+        });
+        if (!isCurrent()) return;
+        scan.report = report;
+        Object.keys(scan.pending).forEach((key) => applyToReport(key, scan.pending[key]));
+        scan.pending = {};
+        // Show the browser scan as soon as it is ready. Optional backends keep merging in and rerender.
         renderReport(report);
-        const remaining = report.rateLimit && report.rateLimit.remaining;
-        const suiteReady = suite.filter(Boolean).length;
-        toast(`X-Ray ready for ${parsed.fullName}${suiteReady ? ` · backend suite ${suiteReady}/4` : ''}${remaining !== null && remaining !== undefined ? ` · ${remaining} API calls left` : ''}`);
+        announce();
       } catch (error) {
+        if (!isCurrent()) return;
         if (error && error.code === 'aborted') {
           renderEmpty();
           return;
         }
+        scan.active = false;
+        scan.controller.abort();
         renderScanError(error, parsed.fullName);
       } finally {
         state.scanning = false;
-        state.controller = null;
         button.disabled = false;
         button.classList.remove('is-loading');
         if (label) label.textContent = 'Run the scan';
@@ -981,6 +1050,10 @@
     const sampleCta = $('#sample-cta');
     if (sampleCta) {
       sampleCta.addEventListener('click', () => {
+        if (state.scan) {
+          state.scan.active = false;
+          state.scan.controller.abort();
+        }
         state.report = state.demo;
         input.value = state.demo.repo.fullName;
         renderReport(state.demo);

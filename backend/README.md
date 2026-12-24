@@ -8,7 +8,7 @@ Local read-only backend suite for the OrbitHub static site, bundled inside this 
 | --- | --- |
 | `gateway/` | Local HTTP server (`127.0.0.1:4173`), suite adapters, native adapters, compiled helpers |
 | `orbithub-xray/` | Repository X-Ray module |
-| `orbithub-branch/` | Branch planner (`PlanService` preview only) |
+| `orbithub-branch/` | Branch planner (`PlanService` preview only, TypeScript planner + C++17 guard) |
 | `orbithub-identity/` | Identity pipeline plus compiled C++ engine |
 | `orbithub-profile/` | Profile data pipeline |
 | `orbithub-profile-core/` | Profile core source (built into `gateway/bin/profile-core.exe`) |

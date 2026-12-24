@@ -21,7 +21,7 @@ OrbitHub مشروع مستقل تم تطويره في جامعة شرق بورس
 | المستودع | الدور | الحالة |
 | --- | --- | --- |
 | `orbithub-xray` | خمس قواعد: README مفقود، ترخيص مفقود، ملفات أكبر من 1 MiB، ملفات مهملة مرفوعة، وملفات `.env` مرفوعة. يبدأ التقييم من 100 ويخصم كل قاعدة مرة واحدة. | جاهز ويعمل عبر البوابة المحلية على `/api/xray`. |
-| `orbithub-branch` | يخطط تنظيفًا آمنًا (نقل الصور إلى `assets/` والمستندات إلى `docs/`، حذف الملفات المهملة و`.env`، إنشاء README أو `.gitignore` الناقص، تحديث الروابط النسبية)، ثم يفتح Pull Request على فرع `orbithub/cleanup-*`. لا ينقل أكواد المصدر ولا يكتب على `main`. | المعاينة تعمل عبر البوابة على `/api/branch/preview` بنواة C++ المترجمة و`PlanService`. التنفيذ والتراجع والتدقيق في PostgreSQL يبقون في API المستودع ويحتاجون GitHub App وPostgreSQL وطبقة مصادقة. |
+| `orbithub-branch` | يخطط تنظيفًا آمنًا (نقل الصور إلى `assets/` والمستندات إلى `docs/`، حذف الملفات المهملة و`.env`، إنشاء README أو `.gitignore` الناقص، تحديث الروابط النسبية)، ثم يفتح Pull Request على فرع `orbithub/cleanup-*`. لا ينقل أكواد المصدر ولا يكتب على `main`. | المعاينة تعمل عبر البوابة على `/api/branch/preview` بمخطط TypeScript و`PlanService` مع حارس C++ المترجم. التنفيذ والتراجع والتدقيق في PostgreSQL يبقون في API المستودع ويحتاجون GitHub App وPostgreSQL وطبقة مصادقة. |
 | `orbithub-identity` | يرتب مسارات Frontend و Data / AI و Mobile / Backend و Systems من اللغات المرجحة بالحداثة والمكتبات المرتبطة. يضيف درجة ثقة وقائمة بروفايل وخطة roadmap و README مولّدًا. | يعمل عبر البوابة على `/api/identity`: تقرير TypeScript ومحرك C++ المترجم. يستخدم GraphQL مع `GITHUB_TOKEN` و REST العام بدونه. ملف `output.schema.json` في المستودع ما زال فارغًا. |
 | `orbithub-profile` | يجلب بيانات البروفايل وأفضل 50 مستودعًا وحجم اللغات والمستودعات المثبتة والمواضيع وملفات التبعيات. خط GraphQL يتحقق بـ Zod ويخزن 15 دقيقة مع نسخة احتياطية 24 ساعة. | يعمل عبر البوابة على `/api/profile`: خط GraphQL مع `GITHUB_TOKEN` و REST العام بدونه. نموذج `server.js` وذاكرة Upstash معطّلان لأن الخادم يحتاج اعتماديات و Redis. |
 | `orbithub-profile-core` | قائمة C++ للتحقق من الصورة الرمزية والسيرة والمستودعات المثبتة والمواضيع ووصف كل مستودع. تطبع النتيجة والاقتراحات مرتبة حسب الأولوية. | مترجمة داخل محوّل `profile-core` في البوابة ويستدعيها `/api/profile`. لا خادم مستقل لها، وتتداخل مع قائمة Identity بحدود مختلفة. |
@@ -47,7 +47,7 @@ npm start
 | --- | --- |
 | `GET /api/health` | حالة الوحدات |
 | `GET /api/xray?repo=owner/repo` | تشغيل `orbithub-xray` (TypeScript + Wasm) |
-| `GET /api/branch/preview?repo=owner/repo` | تشغيل `orbithub-branch` (`PlanService` + نواة C++) للمعاينة فقط |
+| `GET /api/branch/preview?repo=owner/repo` | تشغيل `orbithub-branch` (`PlanService` + مخطط TypeScript وحارس C++) للمعاينة فقط |
 | `GET /api/identity?username=name` | تشغيل `orbithub-identity` (تقرير TS + محرك C++) |
 | `GET /api/profile?username=name` | تشغيل `orbithub-profile` (GraphQL/REST) + قائمة `orbithub-profile-core` |
 | `GET /api/secrets?repo=owner/repo` | تشغيل `orbithub-secret-scanner` على ملفات نصية مختارة من المستودع |

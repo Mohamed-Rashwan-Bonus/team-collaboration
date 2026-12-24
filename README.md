@@ -15,7 +15,7 @@ OrbitHub is an independent project built at East Port Said University (EPNU). It
 | Layer | Where it lives | What it does |
 | --- | --- | --- |
 | Static site | This repository (`team-collaboration/`) | HTML, CSS, and JavaScript with no build step. Scans public GitHub data from the browser, renders the report, and previews fixes locally. |
-| Backend modules | `backend/orbithub-*` in this repository | C++17 cores decide and score; TypeScript talks to GitHub, caches data, handles the GitHub App, and records audit rows where implemented. |
+| Backend modules | `backend/orbithub-*` in this repository | C++17 cores score and guard; TypeScript plans Branch cleanup, talks to GitHub, caches data, handles the GitHub App, and records audit rows where implemented. |
 | Local gateway | `backend/gateway/` | Optional Node server that serves this site and mounts `/api/health`, `/api/xray`, `/api/branch/preview`, `/api/identity`, `/api/profile`, and `/api/secrets`. It is not required for static hosting. |
 
 All six backend repos are mounted behind read-only routes. When the local gateway is running, each scan calls X-Ray, Branch preview, Identity, Profile, and Secret Scanner in parallel. Successful answers add **Branch plan**, **Identity**, **Profile**, and **Secrets** tabs to the report. Without `/api`, the page falls back silently to the browser-only scan.
@@ -39,7 +39,7 @@ All six backend repos are mounted behind read-only routes. When the local gatewa
 | Repo | Role | Stack | Status |
 | --- | --- | --- | --- |
 | `orbithub-xray` | Five rules: missing README, missing license, files over 1 MiB, committed junk, committed `.env`. Score starts at 100 and subtracts each triggered rule once. | C++17 compiled to WebAssembly, TypeScript pipeline, GET handler, optional Upstash Redis cache and rate limit. | Runs through the local gateway at `/api/xray`. Anonymous GitHub limit is 60 requests/hour without a token. |
-| `orbithub-branch` | Plans cleanup (images to `assets/`, docs to `docs/`, delete junk and `.env`, create missing README or `.gitignore`, rewrite relative links), then opens a PR on `orbithub/cleanup-*`. Never moves source code, never writes main. | C++17 planner and guard, TypeScript Node 22 handlers, GitHub App auth, Git Data API, PostgreSQL audit. | Preview runs through the gateway at `/api/branch/preview` with the compiled C++ planner and TS `PlanService`. Execute, rollback, and Postgres audit stay in the repo API and need a GitHub App, PostgreSQL, and an auth layer. |
+| `orbithub-branch` | Plans cleanup (images to `assets/`, docs to `docs/`, delete junk and `.env`, create missing README or `.gitignore`, rewrite relative links), then opens a PR on `orbithub/cleanup-*`. Never moves source code, never writes main. | TypeScript planner, C++17 guard, Node 22 handlers, GitHub App auth, Git Data API, PostgreSQL audit. | Preview runs through the gateway at `/api/branch/preview` with TS `PlanService` and the compiled C++17 guard. Execute, rollback, and Postgres audit stay in the repo API and need a GitHub App, PostgreSQL, and an auth layer. |
 | `orbithub-identity` | Ranks Frontend, Data / AI, Mobile / Backend, and Systems from recency-weighted language bytes and dependency matches. Adds confidence, profile checklist, roadmap, and generated README. | C++17 engine, TypeScript GraphQL pipeline, Drizzle schema. | Runs through the gateway at `/api/identity`: team TS report plus the compiled C++ engine. Uses GraphQL with `GITHUB_TOKEN`, public REST otherwise. The repo's `output.schema.json` is still empty. |
 | `orbithub-profile` | Fetches a profile, top 50 repos, language bytes, pinned repos, topics, and dependency files. GraphQL pipeline validates usernames with Zod and caches for 15 minutes with a 24-hour stale fallback. | Express prototype, Upstash Redis, TypeScript GraphQL and REST fetchers. | Runs through the gateway at `/api/profile`: team GraphQL pipeline with `GITHUB_TOKEN`, public REST otherwise. The `server.js` prototype and Upstash cache are bypassed because the server needs dependencies and Redis. |
 | `orbithub-profile-core` | Header-only checklist for avatar, bio, pinned repos, and repo descriptions plus topics. Prints a pass score and priority-sorted suggestions. | C++17 headers and demo `main.cpp`. | Compiled into the gateway's `profile-core` adapter and called inside `/api/profile`. No standalone server. Overlaps the checklist in Identity with different thresholds. |
@@ -100,7 +100,7 @@ Open <http://127.0.0.1:4173/>. The gateway serves this static site and mounts:
 | --- | --- |
 | `GET /api/health` | Reports which modules are ready |
 | `GET /api/xray?repo=owner/repo` | Runs `orbithub-xray` (TypeScript + Wasm) |
-| `GET /api/branch/preview?repo=owner/repo` | Runs `orbithub-branch` (`PlanService` + C++ planner), preview only |
+| `GET /api/branch/preview?repo=owner/repo` | Runs `orbithub-branch` (`PlanService` + TypeScript planner, C++ guard), preview only |
 | `GET /api/identity?username=name` | Runs `orbithub-identity` (TS report + C++ engine) |
 | `GET /api/profile?username=name` | Runs `orbithub-profile` (GraphQL/REST) + `orbithub-profile-core` checklist |
 | `GET /api/secrets?repo=owner/repo` | Runs `orbithub-secret-scanner` over selected repo text files |

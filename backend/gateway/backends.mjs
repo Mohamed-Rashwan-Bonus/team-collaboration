@@ -1,5 +1,5 @@
 // OrbitHub local gateway: adapters for the team backend modules.
-// Every module below runs the team's own source (C++ cores compiled from their repos,
+// Every module below runs the team's own source (compiled C++ cores and guards,
 // TypeScript modules imported from their repos). This file only moves data between them.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -65,7 +65,7 @@ function githubError(error) {
   const name = error && error.name;
   const message = error && error.message ? String(error.message) : '';
   if (name === 'CoreUnavailableError') {
-    return new GatewayError(503, 'The Branch C++ core is not available');
+    return new GatewayError(503, 'The Branch C++ safety gate is not available');
   }
   if (name === 'GitHubApiExecutionError' || (error && error.code === 'GITHUB_API_ERROR')) {
     // Branch wraps Octokit failures in its own 502 error, so read the wrapped message.
@@ -75,7 +75,14 @@ function githubError(error) {
     if (/\b404\b|not found/i.test(message)) {
       return new GatewayError(404, 'Not found on GitHub, or it is private');
     }
+    if (/timeout|timed out|aborted/i.test(message)) {
+      return new GatewayError(504, 'GitHub took too long to answer for the Branch preview');
+    }
     return new GatewayError(502, 'GitHub API request failed for the Branch preview');
+  }
+  // Branch planner rejections (validation, protected path, unsafe operation) keep their own status.
+  if (typeof (error && error.code) === 'string' && Number.isInteger(error.statusCode) && error.statusCode >= 400 && error.statusCode <= 599) {
+    return new GatewayError(error.statusCode, message || 'The Branch planner refused this repository');
   }
   const status = error && (error.status || error.statusCode);
   if (status === 404 || status === 422) {
@@ -367,23 +374,33 @@ function profileFromRest(user, repos, pinned) {
 }
 
 /* --------------------------------------------------------------------------
-   Branch: preview only. Their C++ planner + TS PlanService, read-only GitHub.
+   Branch: preview only. Their TypeScript planner + C++17 guard, read-only GitHub.
    -------------------------------------------------------------------------- */
 let branchModulePromise = null;
 
 async function loadBranch() {
   if (!branchModulePromise) {
     branchModulePromise = (async () => {
-      const [{ PlanService }, { CoreProcessClient }] = await Promise.all([
+      const [{ PlanService }, { TypeScriptCoreClient, NativeGuardClient }] = await Promise.all([
         import(pathToFileURL(path.join(branchTsDir, 'src', 'modules', 'branch', 'planner', 'PlanService.ts')).href),
         import(pathToFileURL(path.join(branchTsDir, 'src', 'modules', 'branch', 'core', 'CoreClient.ts')).href),
       ]);
       const require = createRequire(path.join(branchTsDir, 'package.json'));
       const { Octokit } = require('@octokit/rest');
-      return { PlanService, CoreProcessClient, Octokit };
+      return { PlanService, TypeScriptCoreClient, NativeGuardClient, Octokit };
     })();
   }
   return branchModulePromise;
+}
+
+const BRANCH_PREVIEW_TIMEOUT_MS = 20_000;
+
+function withTimeout(promise, ms, message) {
+  let timer;
+  const deadline = new Promise((resolve, reject) => {
+    timer = setTimeout(() => reject(new GatewayError(504, message)), ms);
+  });
+  return Promise.race([promise, deadline]).finally(() => clearTimeout(timer));
 }
 
 export async function runBranchPreview(fullName, baseBranch) {
@@ -391,14 +408,18 @@ export async function runBranchPreview(fullName, baseBranch) {
   const key = `branch:${owner}/${repo}:${baseBranch || ''}`.toLowerCase();
   return cached(key, 5 * 60_000, async () => {
     try {
-      const { PlanService, CoreProcessClient, Octokit } = await loadBranch();
+      const { PlanService, TypeScriptCoreClient, NativeGuardClient, Octokit } = await loadBranch();
       const octokit = new Octokit(TOKEN() ? { auth: TOKEN() } : {});
-      const plans = new PlanService(new CoreProcessClient(BIN.branch));
-      const plan = await plans.createPlan(octokit, {
-        owner,
-        repo,
-        ...(baseBranch ? { baseBranch } : {}),
-      });
+      const plans = new PlanService(new TypeScriptCoreClient(new NativeGuardClient(BIN.branch)));
+      const plan = await withTimeout(
+        plans.createPlan(octokit, {
+          owner,
+          repo,
+          ...(baseBranch ? { baseBranch } : {}),
+        }),
+        BRANCH_PREVIEW_TIMEOUT_MS,
+        'The Branch preview took too long for this repository'
+      );
       return {
         engine: 'orbithub-branch',
         mode: 'preview',
@@ -726,7 +747,7 @@ export function moduleStatus() {
       status: branchReady ? 'ready' : 'needs-build',
       routes: branchReady ? ['/api/branch/preview'] : [],
       note: branchReady
-        ? 'C++ planner + TS PlanService run preview-only. Execute and rollback stay in the repo API and need a GitHub App and PostgreSQL.'
+        ? 'TypeScript planner + C++17 guard run preview-only. Execute and rollback stay in the repo API and need a GitHub App and PostgreSQL.'
         : 'Build backend/orbithub-branch/cpp/bin/branch and install backend/orbithub-branch/ts dependencies',
     },
     'orbithub-identity': {

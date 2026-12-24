@@ -65,20 +65,27 @@
 
     let res;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, REQUEST_TIMEOUT);
+    const forwardAbort = () => controller.abort();
     if (opts.signal) {
       if (opts.signal.aborted) controller.abort();
-      else opts.signal.addEventListener('abort', () => controller.abort(), { once: true });
+      else opts.signal.addEventListener('abort', forwardAbort, { once: true });
     }
     try {
       res = await fetch(API + path, { headers, signal: controller.signal });
     } catch (err) {
       if (err && err.name === 'AbortError') {
+        if (timedOut) throw new OrbitError('timeout', 'GitHub took too long to answer. Check your connection and try again.');
         throw new OrbitError('aborted', 'The scan was cancelled.');
       }
       throw new OrbitError('network', 'Could not reach api.github.com. Check your connection and try again.');
     } finally {
       clearTimeout(timer);
+      if (opts.signal) opts.signal.removeEventListener('abort', forwardAbort);
     }
 
     readRateLimit(res.headers);

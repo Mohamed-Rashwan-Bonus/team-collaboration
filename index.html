@@ -341,21 +341,21 @@
             <h2>Six repos.<br />One architecture.</h2>
           </div>
           <div class="section-head-copy">
-            <p>C++ cores decide; TypeScript talks to GitHub, mints tokens, writes cleanup branches, and records audit rows. The local gateway mounts all six repos behind read-only routes.</p>
+            <p>C++17 cores and the Branch safety guard score and check; TypeScript plans Branch cleanup, talks to GitHub, mints tokens, writes cleanup branches, and records audit rows. The local gateway mounts all six repos behind read-only routes.</p>
             <a class="text-link" href="#backend-list">Jump to the module map <svg class="octicon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </div>
         </div>
 
         <div class="backend-flow">
           <article>
-            <span>C++ cores</span>
+            <span>C++17 cores and guard</span>
             <h3>No network or tokens</h3>
-            <p>X-Ray, Branch, Identity, Profile Core, and Secret Scanner are C++17. The cores compute findings, plans, classifications, and matches without GitHub tokens or a database.</p>
+            <p>X-Ray, the Branch safety guard, Identity, Profile Core, and Secret Scanner are C++17. Cores and the guard compute findings, plans, classifications, matches, and branch checks without GitHub tokens or a database.</p>
           </article>
           <article>
             <span>TypeScript layer</span>
             <h3>GitHub and storage</h3>
-            <p>Fetches REST and GraphQL data, caches X-Ray and profile results in Redis, authenticates the Branch GitHub App, runs Git Data writes, and stores audit logs in Postgres.</p>
+            <p>Fetches REST and GraphQL data, plans Branch cleanup in TypeScript, caches X-Ray and profile results in Redis, authenticates the Branch GitHub App, runs Git Data writes, and stores audit logs in Postgres.</p>
           </article>
           <article>
             <span>Integration today</span>
@@ -394,10 +394,10 @@
               <b>Branch cleanup</b>
               <p>Plans safe cleanup: moves images and docs out of the root, deletes committed junk and <code>.env</code>, creates missing README and .gitignore files, rewrites relative links, then opens a PR on <code>orbithub/cleanup-*</code>. Source code is never moved and main is never written.</p>
             </div>
-            <div class="backend-stack">C++17 planner and guard, TypeScript Node 22 handlers, GitHub App auth, Git Data API, PostgreSQL audit.</div>
+            <div class="backend-stack">TypeScript planner (Node 22), C++17 safety guard, GitHub App auth, Git Data API, PostgreSQL audit.</div>
             <div class="backend-status">
               <span class="is-ready" data-status-badge data-live-label="Preview ready">Local gateway</span>
-              <p>Preview at <code>/api/branch/preview</code>: the team C++ planner and TypeScript PlanService run read-only. Execute and rollback stay in the repo API and need a GitHub App and PostgreSQL audit.</p>
+              <p>Preview at <code>/api/branch/preview</code>: the TypeScript planner plans read-only and the C++17 guard checks the branch and operations. Execute and rollback stay in the repo API and need a GitHub App and PostgreSQL audit.</p>
             </div>
           </article>
 
@@ -511,7 +511,7 @@
             <p class="team-module"><a href="https://github.com/mohamedabdallahalsayed-code/OrbitHub-Branch" target="_blank" rel="noopener noreferrer">Branch Cleanup <svg class="octicon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></p>
             <h3><a href="https://github.com/mohamedabdallahalsayed-code" target="_blank" rel="noopener noreferrer">mohamedabdallahalsayed-code</a></h3>
             <p class="team-handle">@mohamedabdallahalsayed-code</p>
-            <p class="team-note">Safe cleanup planning in C++17 and TypeScript, with branch guards and a pull-request workflow.</p>
+            <p class="team-note">Safe cleanup planning in TypeScript with a C++17 safety guard, branch rules, and a pull-request workflow.</p>
           </article>
 
           <article class="team-card">

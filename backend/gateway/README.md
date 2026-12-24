@@ -21,7 +21,7 @@ Port and host can be changed with `PORT` and `HOST`. Copy `.env.example` to `.en
 
 ### Compiled binaries
 
-`/api/branch/preview`, `/api/identity`, and `/api/profile` spawn the team's C++ cores compiled from their repos. The binaries live at:
+`/api/branch/preview`, `/api/identity`, and `/api/profile` run the team's C++ cores and the Branch TypeScript planner. The compiled binaries live at:
 
 - `backend/orbithub-branch/cpp/bin/branch.exe` (compiled from `orbithub-branch/cpp`)
 - `backend/orbithub-identity/cpp/bin/identity.exe` (compiled from `orbithub-identity/cpp`)
@@ -37,7 +37,7 @@ The adapters' sources are in `backend/gateway/native/`. They were compiled with 
 | `GET /` | repository root | Static site with no-cache headers |
 | `GET /api/health` | gateway | Reports which modules are ready |
 | `GET /api/xray?repo=owner/repo` | `orbithub-xray` | Team TypeScript + Wasm X-Ray engine |
-| `GET /api/branch/preview?repo=owner/repo[&base=branch]` | `orbithub-branch` | Team `PlanService` + C++ planner, preview only |
+| `GET /api/branch/preview?repo=owner/repo[&base=branch]` | `orbithub-branch` | Team `PlanService` + TypeScript planner, C++17 guard, preview only |
 | `GET /api/identity?username=name` (or `repo=owner/repo`) | `orbithub-identity` | Team TS payload/report + C++ engine |
 | `GET /api/profile?username=name` (or `repo=owner/repo`) | `orbithub-profile`, `orbithub-profile-core` | Team GraphQL pipeline (REST fallback) + C++ checklist adapter |
 | `GET /api/secrets?repo=owner/repo` | `orbithub-secret-scanner` | Team C++ scanner over selected repo text files |
@@ -47,7 +47,7 @@ Errors: `400` bad input, `404` repo or user missing, `429` GitHub or local rate 
 ### What each route does with the team's code
 
 - **X-Ray**: `src/xray.ts` with `wasm/xray.wasm` as-is. Optional Redis cache and 10 requests/min limit come from the module when configured.
-- **Branch preview**: `PlanService.createPlan` with `CoreProcessClient` spawning the team's `branch.exe`. Nothing is written to GitHub. Execute and rollback stay in the repo's own API because their handlers require GitHub App installation tokens, PostgreSQL, and their own auth layer.
+- **Branch preview**: `PlanService.createPlan` with `TypeScriptCoreClient` planning in TypeScript (`PlannerCore`) and `NativeGuardClient` spawning the team's `branch.exe --guard` to check the branch and operations. The preview timeout is 20 seconds. Nothing is written to GitHub. Execute and rollback stay in the repo's own API because their handlers require GitHub App installation tokens, PostgreSQL, and their own auth layer.
 - **Identity**: the team's `fetchGitHubIdentityData` (GraphQL) when `GITHUB_TOKEN` is set, otherwise a public REST collector shaped to the same input. Then `buildAnalysisPayload` and `prepareIdentityReport`. The C++ engine reads `schemas/input.schema.json` from its working directory, so the gateway runs it in a temp folder; the repo's `schemas/output.schema.json` is still empty and is not used.
 - **Profile**: the team's `fetchProfileData` when `GITHUB_TOKEN` is set, otherwise a REST collector shaped to the same profile type. Their `server.js` is a prototype that needs `express` and Upstash Redis, so the gateway calls the pipeline module directly. The checklist runs the team's C++ headers through the `profile-core` adapter.
 - **Secrets**: the team's `SecretScanner` compiled from its sources. The gateway lists the repo tree, picks up to 36 text/config files (600 KiB cap) and runs the scanner over a temp folder. `EntropyAnalyzer` is compiled in but the team's `SecretScanner` does not call it yet. Findings are returned masked.
