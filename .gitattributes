@@ -1,0 +1,6 @@
+# Vendored third-party UI pieces are not part of our source code.
+vendor/** linguist-vendored
+
+# Generated or binary assets
+assets/fonts/** linguist-vendored
+assets/team/** linguist-documentation
